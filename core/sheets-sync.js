@@ -1,8 +1,8 @@
 /* ============================================================================
-   CORE / SHEETS-SYNC.JS — Synchronisation bidirectionnelle Google Sheets (V12.2)
-   - Envoi temps réel des sessions élèves (doPost -> Journal_Activites + Synthese_Classe)
-   - Pilotage bidirectionnel via l'onglet Config_Classe (cases à cocher natives)
-   - Restauration de la progression élève multi-postes (doGet)
+   CORE / SHEETS-SYNC.JS — Synchronisation bidirectionnelle Google Sheets (V12.3)
+   - Google Sheets (Config_Classe) FAIT FOI : liste élèves, chapitres, cap, PAP/DYS, PIN
+   - Enregistrement immédiat du PIN choisi par l'élève à sa 1re connexion
+   - Ajout / suppression d'élèves depuis le jeu répercutés sur Google Sheets
    ============================================================================ */
 const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyNUA80gmWLt8bmOwWf4MLGuoXhS5bHaWR5dLvr9a3PqLsBcNxoKRcxQUXWa25MsMFRuw/exec';
 
@@ -48,20 +48,35 @@ const SheetsSync = {
       valide: passed ? 'OUI' : 'NON'
     });
   },
-  async pushClassConfig() {
+  async pushStudentPin(u, pin) {
+    if (!u || u.isProf) return false;
+    return await this.sendRow({
+      action: 'set_student_pin',
+      timestamp: new Date().toISOString(),
+      eleve: u.prenom,
+      pin: String(pin || '').trim()
+    });
+  },
+  async pushClassConfig(opts) {
     const url = this.getUrl();
     if (!url || !window.App) return false;
     const cs = App.state.classSettings || {};
     const students = Object.values(App.state.users || {})
       .filter(x => !x.isProf)
-      .map(s => ({ id: s.id, prenom: s.prenom, pap: Boolean((cs.adaptedStudents || {})[s.id]) }));
+      .map(s => ({
+        id: s.id,
+        prenom: s.prenom,
+        pap: Boolean((cs.adaptedStudents || {})[s.id]),
+        pin: /^\d{4}$/.test(String(s.pin || '')) ? String(s.pin) : ''
+      }));
     return await this.sendRow({
       action: 'save_class_config',
       timestamp: new Date().toISOString(),
       weeklyCap: cs.weeklyCap || '',
       openChapters: cs.openChapters || {},
       adaptedStudents: cs.adaptedStudents || {},
-      students
+      students,
+      replaceRoster: Boolean(opts && opts.replaceRoster)
     });
   },
   async pullClassConfig() {
@@ -79,8 +94,42 @@ const SheetsSync = {
         if (typeof data.config.weeklyCap === 'string' && data.config.weeklyCap.trim()) {
           cs.weeklyCap = data.config.weeklyCap.trim();
         }
-        if (data.config.adaptedStudents) {
-          // Accepte les clés par ID ou par prénom (quand le prof coche directement dans Google Sheets)
+        // Google Sheets FAIT FOI pour la liste des élèves, PAP/DYS et codes PIN
+        if (Array.isArray(data.config.students) && data.config.students.length > 0) {
+          const oldByName = {};
+          Object.values(App.state.users || {}).forEach(u => {
+            if (!u.isProf && u.prenom) oldByName[u.prenom.trim().toLowerCase()] = u;
+          });
+          const newUsers = {};
+          if (App.state.users.prof) newUsers.prof = App.state.users.prof;
+          const newAdapted = {};
+          data.config.students.forEach((s, idx) => {
+            const prenom = String(s.prenom || '').trim();
+            if (!prenom) return;
+            const key = prenom.toLowerCase();
+            const existing = oldByName[key];
+            const cleanPin = /^\d{4}$/.test(String(s.pin || '')) ? String(s.pin) : '';
+            let stuObj;
+            if (existing) {
+              stuObj = existing;
+              stuObj.prenom = prenom;
+            } else {
+              const slug = prenom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || ('e' + idx);
+              const uid = 'stu_' + slug + (newUsers['stu_' + slug] ? '_' + idx : '');
+              stuObj = App.createEmptyUser({ id: uid, prenom, pin: cleanPin });
+            }
+            // Le Sheet fait foi pour le PIN : si le prof efface la cellule G, le PIN est réinitialisé (1re co.)
+            stuObj.pin = cleanPin || null;
+            stuObj.pinHash = cleanPin ? SciFmt.hashPin(cleanPin) : null;
+            newUsers[stuObj.id] = stuObj;
+            newAdapted[stuObj.id] = Boolean(s.pap);
+          });
+          App.state.users = newUsers;
+          cs.adaptedStudents = newAdapted;
+          if (App.state.rememberedUserId && !newUsers[App.state.rememberedUserId]) {
+            App.state.rememberedUserId = null;
+          }
+        } else if (data.config.adaptedStudents) {
           const byName = {};
           Object.values(App.state.users || {}).forEach(u => {
             if (!u.isProf && u.prenom) byName[u.prenom.trim().toLowerCase()] = u.id;
@@ -91,6 +140,8 @@ const SheetsSync = {
           });
         }
         App.saveState();
+        App.populateLoginSelect();
+        if (typeof App.updateLoginPinUI === 'function') App.updateLoginPinUI();
         if (App.currentUserId) {
           const banner = document.getElementById('missionSummaryText');
           if (banner && cs.weeklyCap) banner.textContent = cs.weeklyCap;
@@ -137,7 +188,7 @@ const SheetsSync = {
     if (!url) { App.showToast('Configurez d\'abord l\'URL Apps Script ci-dessus.'); return; }
     this._syncing = true;
     try {
-      await this.pushClassConfig();
+      await this.pushClassConfig({ replaceRoster: false });
       const students = Object.values(App.state.users).filter(x => !x.isProf);
       const rows = students.map(stu => {
         const st = App.computeStats(stu);
@@ -157,7 +208,7 @@ const SheetsSync = {
         timestamp: new Date().toISOString(),
         students: rows
       });
-      App.showToast(`☁️ Synthèse + tableau Config_Classe synchronisés pour ${rows.length} élève(s) !`);
+      App.showToast(`☁️ Synthèse + config classe synchronisées pour ${rows.length} élève(s) !`);
     } finally {
       setTimeout(() => { this._syncing = false; }, 1500);
     }
