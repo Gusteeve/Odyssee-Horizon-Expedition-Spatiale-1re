@@ -28,7 +28,7 @@ window.ProblemVisuals = {
 
   photoCard(imgPath, tag, title, alt) {
     return `<div class="pve-photo-frame">
-      <img src="${imgPath}?v=11" alt="${alt}" loading="lazy" />
+      <img src="${imgPath}?v=12" alt="${alt}" loading="lazy" />
       <div class="pve-photo-overlay">
         <span class="pve-photo-tag">${tag}</span>
         <span class="pve-photo-title">${title}</span>
