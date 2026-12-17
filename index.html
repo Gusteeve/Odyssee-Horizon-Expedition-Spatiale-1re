@@ -4195,22 +4195,22 @@
           }
           if (e.target.id === 'btnSaveProfCap') {
             this.state.classSettings.weeklyCap = document.getElementById('profCapInput').value.trim();
-            this.saveState(); this.showMap(); this.showToast('Cap hebdomadaire mis à jour.');
+            this.saveState(); this.showMap(); if (window.SheetsSync) SheetsSync.pushClassConfig(); this.showToast('Cap hebdomadaire mis à jour et synchronisé ☁️.');
             return;
           }
           const openAll = e.target.closest('[data-open-all]');
           if (openAll) {
             const v = openAll.getAttribute('data-open-all') === '1';
             STATIONS_META.forEach(st => { this.state.classSettings.openChapters[st.id] = v || st.id === 1; });
-            this.saveState(); this.renderProfModal(); this.renderObservatorySVG(); this.renderStationCards();
+            this.saveState(); this.renderProfModal(); this.renderObservatorySVG(); this.renderStationCards(); if (window.SheetsSync) SheetsSync.pushClassConfig();
             return;
           }
           const openTh = e.target.closest('[data-open-theme]');
           if (openTh) {
             const t = Number(openTh.getAttribute('data-open-theme'));
             STATIONS_META.filter(s => s.theme === t).forEach(st => { this.state.classSettings.openChapters[st.id] = true; });
-            this.saveState(); this.renderProfModal(); this.renderObservatorySVG(); this.renderStationCards();
-            this.showToast(`Thème ${t} ouvert pour la classe.`);
+            this.saveState(); this.renderProfModal(); this.renderObservatorySVG(); this.renderStationCards(); if (window.SheetsSync) SheetsSync.pushClassConfig();
+            this.showToast(`Thème ${t} ouvert et synchronisé ☁️.`);
             return;
           }
           if (e.target.id === 'btnAddStudent') {
@@ -4324,7 +4324,7 @@
           const chAttr = e.target.getAttribute('data-toggle-ch');
           if (chAttr) {
             this.state.classSettings.openChapters[Number(chAttr)] = e.target.checked;
-            this.saveState(); this.renderObservatorySVG(); this.renderStationCards();
+            this.saveState(); this.renderObservatorySVG(); this.renderStationCards(); if (window.SheetsSync) SheetsSync.pushClassConfig();
             return;
           }
           if (e.target.id === 'importJsonInput' && e.target.files && e.target.files[0]) {
@@ -4358,7 +4358,7 @@
           const papAttr = e.target.getAttribute('data-toggle-pap');
           if (papAttr) {
             this.state.classSettings.adaptedStudents[papAttr] = e.target.checked;
-            this.saveState();
+            this.saveState(); if (window.SheetsSync) SheetsSync.pushClassConfig();
           }
         });
       }
