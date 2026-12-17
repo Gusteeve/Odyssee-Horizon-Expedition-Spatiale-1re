@@ -495,6 +495,9 @@ window.QuizEngine = {
 
         let diagMsg = null;
         if (!isCorrect && typeof q.diagnose === 'function') diagMsg = q.diagnose(rawInput);
+        if (!isCorrect && !diagMsg && q.type === 'number' && typeof SciFmt.autoDiagnoseNum === 'function') {
+          diagMsg = SciFmt.autoDiagnoseNum(rawInput, q.answer);
+        }
 
         if (isCorrect) {
           s.score++;

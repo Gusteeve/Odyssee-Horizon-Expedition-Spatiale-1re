@@ -20,20 +20,48 @@ const SciFmt = {
       parseNum(raw) {
         if (raw == null) return NaN;
         let s = String(raw).trim().toLowerCase()
-          .replace(/\s+/g, '')
+          .replace(/[\u00a0\u202f\s]+/g, '')
           .replace(/,/g, '.')
-          .replace(/−/g, '-')
+          .replace(/[−–—]/g, '-')
           .replace(/×10\^/g, 'e')
           .replace(/\*10\^/g, 'e')
-          .replace(/x10\^/g, 'e')
-          .replace(/%$/, '');
-        return Number(s);
+          .replace(/x10\^/g, 'e');
+        // Extrait le nombre en tête même si l'élève a saisi l'unité (ex: "460 000 ppm", "240 W/m²", "-18 °C")
+        const m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(?:[a-zµμ°²³/%·^0-9-]*)$/);
+        if (m) return Number(m[1]);
+        const lead = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)/);
+        return lead ? Number(lead[1]) : NaN;
       },
       matchNum(raw, expected, relTol = 0.03, absTol = 0.05) {
         const val = this.parseNum(raw);
         if (isNaN(val)) return false;
+        const effAbs = (expected !== 0 && Math.abs(expected) < 0.5)
+          ? Math.min(absTol, Math.abs(expected) * 0.05)
+          : absTol;
         const diff = Math.abs(val - expected);
-        return diff <= Math.max(absTol, Math.abs(expected) * relTol);
+        return diff <= Math.max(effAbs, Math.abs(expected) * relTol);
+      },
+      autoDiagnoseNum(raw, expected) {
+        const val = this.parseNum(raw);
+        if (isNaN(val) || !isFinite(expected) || expected === 0) return null;
+        if (Math.abs(val + expected) <= Math.max(0.05, Math.abs(expected) * 0.04)) {
+          return "Erreur de signe : votre valeur absolue est bonne, vérifiez le signe (+ ou −).";
+        }
+        const ratio = val / expected;
+        if (Math.abs(ratio - 10) < 0.4 || Math.abs(ratio - 0.1) < 0.008) {
+          return "Erreur d'un facteur 10 : vérifiez votre conversion d'unité ou la position de la virgule.";
+        }
+        if (Math.abs(ratio - 100) < 4 || Math.abs(ratio - 0.01) < 0.0008) {
+          return "Erreur d'un facteur 100 : avez-vous pensé à convertir un pourcentage (× 100 ou ÷ 100) ?";
+        }
+        if (Math.abs(ratio - 1000) < 40 || Math.abs(ratio - 0.001) < 0.00008) {
+          return "Erreur d'un facteur 1 000 : vérifiez les préfixes d'unités (kilo, milli, micro, nano).";
+        }
+        if (Math.abs(ratio - 1) <= 0.10) {
+          return "Vous êtes très proche du résultat ! Vérifiez votre arrondi ou vos chiffres significatifs.";
+        }
+        return null;
+      },
       }
     };
 
