@@ -366,8 +366,23 @@ window.QuizEngine = {
         }
 
         const dBox = document.getElementById('dossierBanner');
-        if (q.dossier) { dBox.innerHTML = q.dossier; dBox.style.display = 'block'; }
-        else { dBox.style.display = 'none'; }
+        let finalMissionPanel = '';
+        if (s.actType === 'final' && CHAPTERS_DATA[qChId]) {
+          const chObj = CHAPTERS_DATA[qChId];
+          const keyPoints = (chObj.notions || []).map(n => `<li><strong>N${n.num} · ${n.title} :</strong> ${n.retenir}</li>`).join('');
+          finalMissionPanel = `<details class="mission-dossier-panel">
+            <summary>📁 Dossier Mission Ch.${qChId} — Rappels &amp; notions clés (cliquer pour consulter)</summary>
+            <div class="mission-dossier-body">
+              <div style="font-weight:700;margin-bottom:6px;">🎯 ${chObj.missionTitle}</div>
+              <ul style="margin:0 0 8px 18px;padding:0;line-height:1.45;">${keyPoints}</ul>
+              <button type="button" class="btn-outline" style="padding:4px 10px;font-size:0.78rem;" onclick="window.App && window.App.openMethodModal()">📖 Ouvrir la Fiche Cours complète</button>
+            </div>
+          </details>`;
+        }
+        if (q.dossier || finalMissionPanel) {
+          dBox.innerHTML = finalMissionPanel + (q.dossier ? `<div style="margin-top:${finalMissionPanel ? '8px' : '0'};">${q.dossier}</div>` : '');
+          dBox.style.display = 'block';
+        } else { dBox.style.display = 'none'; }
 
         document.getElementById('questionPrompt').innerHTML = q.prompt;
 
