@@ -502,3 +502,20 @@ window.CHAPTERS_DATA[2].m2.push(
 );
 window.CHAPTERS_DATA[2].notions[0].app_skills.push('C2_VERRE_MAGMA', 'ch2_roches');
 window.CHAPTERS_DATA[2].notions[2].app_skills.push('C2_VIDE_CS', 'C2_RHO_CALC', 'C2_COMPACITE_FORM');
+// === V12 : JUSTIFICATION COURTE (CH.2 — 13/13 CHAPITRES ÉQUIPÉS) ===
+window.CHAPTERS_DATA[2].m2.push(
+  () => ({
+    skillId: 'C2_CRISTAL_JUSTIFY', skillLabel: 'Justification · Cristal vs Solide amorphe',
+    prompt: "Expliquez en 1 à 2 phrases ce qui distingue microscopiquement un cristal (comme le quartz) d'un solide amorphe (comme l'obsidienne), et le rôle de la vitesse de refroidissement.",
+    type: 'justify',
+    minGroups: 2,
+    keywordGroups: [
+      { label: 'empilement ordonné / périodique vs désordonné', terms: ['ordonn', 'periodique', 'maille', 'desordonn', 'regulier'] },
+      { label: 'refroidissement lent vs rapide', terms: ['refroidi', 'lent', 'rapide', 'brutal', 'magma'] }
+    ],
+    modelAnswer: "Dans un cristal (refroidissement lent), les atomes forment un empilement ordonné et périodique ; dans un solide amorphe (refroidissement rapide), ils restent figés de manière désordonnée.",
+    hints: ["Comparez l'organisation des atomes (ordonnée vs désordonnée) et la vitesse de refroidissement du magma."],
+    explanation: "Un <strong>refroidissement lent</strong> laisse aux atomes le temps de s'organiser de façon <strong>ordonnée et périodique</strong> (cristal), tandis qu'un <strong>refroidissement rapide</strong> fige un solide <strong>désordonné</strong> (amorphe)."
+  })
+);
+window.CHAPTERS_DATA[2].notions[0].app_skills.push('C2_CRISTAL_JUSTIFY');

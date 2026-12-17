@@ -532,3 +532,20 @@ window.CHAPTERS_DATA[1].m2.push(
 );
 window.CHAPTERS_DATA[1].notions[0].app_skills.push('C1_ABOND_CROUTE');
 window.CHAPTERS_DATA[1].notions[1].app_skills.push('C1_SODDY_ALPHA', 'ch1_iter');
+// === V12 : JUSTIFICATION COURTE (CH.1 — 13/13 CHAPITRES ÉQUIPÉS) ===
+window.CHAPTERS_DATA[1].m2.push(
+  () => ({
+    skillId: 'C1_RADIO_JUSTIFY', skillLabel: 'Justification · Principe de la datation au ¹⁴C',
+    prompt: "Expliquez en 1 à 2 phrases pourquoi on peut déterminer l'âge d'un fossile organique grâce au Carbone 14 (t₁/₂ = 5 730 ans).",
+    type: 'justify',
+    minGroups: 2,
+    keywordGroups: [
+      { label: 'arrêt des échanges à la mort', terms: ['mort', 'cesse', 'renouvel', 'echange', 'atmosphere'] },
+      { label: 'décroissance radioactive / demi-vie', terms: ['desintegr', 'decroi', 'demi-vie', 'radioact', '5730', '5 730'] }
+    ],
+    modelAnswer: "À la mort de l'organisme, les échanges de carbone avec l'atmosphère cessent : le stock de ¹⁴C n'est plus renouvelé et décroît par désintégration radioactive selon sa demi-vie connue (5 730 ans).",
+    hints: ["Que se passe-t-il pour le stock de ¹⁴C au moment de la mort de l'être vivant, et comment évolue-t-il ensuite ?"],
+    explanation: "Tant qu'il vit, un organisme maintient sa proportion de ¹⁴C. À sa <strong>mort</strong>, les échanges s'arrêtent et le ¹⁴C <strong>décroît</strong> par radioactivité (t₁/₂ = 5 730 ans), ce qui sert de chronomètre."
+  })
+);
+window.CHAPTERS_DATA[1].notions[2].app_skills.push('C1_RADIO_JUSTIFY');

@@ -512,3 +512,20 @@ window.CHAPTERS_DATA[4].m2.push(
 );
 window.CHAPTERS_DATA[4].notions[0].app_skills.push('C4_EMC2_PUISS', 'C4_FUSION_COEUR');
 window.CHAPTERS_DATA[4].notions[2].app_skills.push('C4_SOLSTICE_OMBRE', 'C4_DIST_SAISONS');
+// === V12 : JUSTIFICATION COURTE (CH.4 — 13/13 CHAPITRES ÉQUIPÉS) ===
+window.CHAPTERS_DATA[4].m2.push(
+  () => ({
+    skillId: 'C4_SAISONS_JUSTIFY', skillLabel: 'Justification · Origine astronomique des saisons',
+    prompt: "Expliquez en 1 à 2 phrases pourquoi il fait plus chaud en été qu'en hiver en France (en précisant le rôle de l'inclinaison de la Terre).",
+    type: 'justify',
+    minGroups: 2,
+    keywordGroups: [
+      { label: 'inclinaison de l\'axe (23,4°)', terms: ['inclin', '23,4', '23.4', 'axe'] },
+      { label: 'angle d\'incidence / étalement / durée du jour', terms: ['angle', 'surface', 'etale', 'concentr', 'duree du jour', 'puissance'] }
+    ],
+    modelAnswer: "Les saisons sont dues à l'inclinaison de l'axe de rotation terrestre (23,4°) : en été, les rayons solaires arrivent plus verticalement (puissance concentrée sur une plus petite surface) et les jours sont plus longs.",
+    hints: ["Ce n'est pas la distance Terre-Soleil : pensez à l'inclinaison de l'axe (23,4°) et à la surface éclairée par un même faisceau lumineux."],
+    explanation: "L'<strong>inclinaison de l'axe terrestre (23,4°)</strong> modifie l'<strong>angle d'incidence</strong> des rayons solaires (puissance surfacique plus concentrée en été) ainsi que la durée d'ensoleillement."
+  })
+);
+window.CHAPTERS_DATA[4].notions[2].app_skills.push('C4_SAISONS_JUSTIFY');

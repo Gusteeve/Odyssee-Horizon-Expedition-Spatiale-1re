@@ -466,7 +466,7 @@ window.QuizEngine = {
         } else if (q.type === 'justify') {
           const inp = document.getElementById('justifyAnswerInput');
           rawInput = inp ? inp.value.trim() : '';
-          if (rawInput.length < 8) { this.showToast('Rédigez au moins une courte phrase scientifique avant de valider.'); return; }
+          if (rawInput.length < 15 || rawInput.split(/\s+/).filter(Boolean).length < 4) { this.showToast('Rédigez une phrase complète (au moins 4 mots) avec le vocabulaire scientifique.'); return; }
           if (inp) inp.disabled = true;
           const norm = rawInput.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
           const groups = q.keywordGroups || [];
