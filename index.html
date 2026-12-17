@@ -4291,6 +4291,13 @@
       }
     };
 
+    // Expose core UI references for modular scripts in core/
+    window.STATIONS_META = STATIONS_META;
+    window.ShipSVG = ShipSVG;
+    window.Scratchpad = Scratchpad;
+    window.SciCalc = SciCalc;
+    window.App = App;
+
     window.addEventListener('DOMContentLoaded', () => App.init());
   })();
   </script>
