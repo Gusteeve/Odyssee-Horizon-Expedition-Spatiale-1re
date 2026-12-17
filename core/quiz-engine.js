@@ -126,19 +126,63 @@ window.QuizEngine = {
 
       startRemediation() {
         const u = this.getUser();
-        const failedIds = Object.keys(u.failedSkills || {}).filter(k => u.failedSkills[k] > 0);
-        const pool = [];
+        const failedMap = u.failedSkills || {};
+        const failedIds = Object.keys(failedMap).filter(k => failedMap[k] > 0);
+        const failedSet = new Set(failedIds);
+        const bySkill = new Map();
+
         STATIONS_META.forEach(st => {
           const ch = CHAPTERS_DATA[st.id];
-          [...ch.m1, ...ch.m2, ...ch.m3].forEach(fn => {
-            const q = fn();
-            if (failedIds.includes(q.skillId)) { q._chId = st.id; pool.push(q); }
+          if (!ch) return;
+          const addQ = (raw, extra) => {
+            if (!raw || !raw.skillId || !failedSet.has(raw.skillId) || bySkill.has(raw.skillId)) return;
+            const q = { ...raw, ...(extra || {}), _chId: st.id };
+            bySkill.set(q.skillId, q);
+          };
+          // 1) Banques d'Approfondissement (m1, m2, m3)
+          [...(ch.m1 || []), ...(ch.m2 || []), ...(ch.m3 || [])].forEach(fn => {
+            try { addQ(fn()); } catch (e) {}
           });
+          // 2) Tâche Finale (m4) & Défi Labo (m5)
+          if (typeof ch.m4 === 'function') {
+            try { (ch.m4() || []).forEach(q => addQ(q)); } catch (e) {}
+          }
+          if (typeof ch.m5 === 'function') {
+            try { (ch.m5() || []).forEach(q => addQ(q)); } catch (e) {}
+          }
+          // 3) Activités Découverte (ch.notions[*].decouverte)
+          (ch.notions || []).forEach(n => {
+            (n.decouverte || []).forEach(q => addQ(q, { _notionNum: n.num, _actType: 'decouverte' }));
+          });
+          // 4) QCM Vidéo — Classe Inversée (ch.classeInversee.pool)
+          if (ch.classeInversee && Array.isArray(ch.classeInversee.pool)) {
+            ch.classeInversee.pool.forEach(q => addQ(q, { _actType: 'video' }));
+          }
         });
-        const picked = SciFmt.shuffle(pool).slice(0, 6);
+
+        // Nettoie d'éventuelles anciennes clés orphelines introuvables
+        let cleaned = false;
+        failedIds.forEach(id => {
+          if (!bySkill.has(id)) {
+            delete failedMap[id];
+            cleaned = true;
+          }
+        });
+        if (cleaned) {
+          this.saveState();
+          const remCount = Object.values(failedMap).filter(v => v > 0).length;
+          const remBtn = document.getElementById('btnRemediationMap');
+          if (remBtn) {
+            remBtn.style.display = remCount > 0 ? 'inline-block' : 'none';
+            remBtn.textContent = `🎯 Mes erreurs (${remCount})`;
+          }
+        }
+
+        const picked = SciFmt.shuffle(Array.from(bySkill.values())).slice(0, 8);
         if (!picked.length) { this.showToast('Aucune erreur en attente ! Bravo.'); return; }
         this.session = {
           mode: 'remediation', chId: picked[0]._chId || 1, modNum: 0,
+          actType: 'remediation', actLabel: 'Remédiation',
           title: '🎯 Remédiation ciblée — Mes erreurs',
           questions: picked, index: 0, score: 0, autonomy: 0,
           hintsUsed: 0, answered: false, timeLimitSec: 0, elapsedSec: 0

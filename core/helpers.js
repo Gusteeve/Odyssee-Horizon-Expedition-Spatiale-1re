@@ -321,12 +321,13 @@ const SciFmt = {
     /* ========================================================================
        5. CONTENU PÉDAGOGIQUE DES 13 CHAPITRES (LELIVRESCOLAIRE 1RE 2023)
        ======================================================================== */
-    const CHAPTERS_DATA = window.CHAPTERS_DATA || {};
+    window.CHAPTERS_DATA = window.CHAPTERS_DATA || {};
+    var CHAPTERS_DATA = window.CHAPTERS_DATA;
 
     /* ========================================================================
        5B. ENRICHISSEMENT MANUEL LELIVRESCOLAIRE 1RE (2023) & ESPRIT CRITIQUE
        ======================================================================== */
-    (function enrichTextbookContent() {
+    function enrichTextbookContent() {
       const addM2 = (chId, fn) => { if (CHAPTERS_DATA[chId]?.m2) CHAPTERS_DATA[chId].m2.push(fn); };
 
       // Ch.1 : ITER, Rubidium 82, Iode 131, Abondances exactes
@@ -474,7 +475,8 @@ const SciFmt = {
         hints: ['L\'atténuation SNR se soustrait directement au niveau ambiant en dB.', 'Calculez 102 − 32.'],
         explanation: '102 − 32 = 70 dB, ce qui passe nettement sous le seuil de risque de 80 dB et protège durablement les ~15 000 cellules ciliées non renouvelables de la cochlée.'
       }));
-    })();
+    }
+    window.addEventListener('DOMContentLoaded', enrichTextbookContent);
 
     const ESPRIT_CRITIQUE_QUESTIONS = [
       {
