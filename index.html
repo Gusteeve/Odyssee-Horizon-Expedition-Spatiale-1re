@@ -2020,15 +2020,15 @@
     ];
 
     const DEFAULT_ROSTER = [
-      { id: 'prof',    prenom: 'Prof',    pin: '1359', isProf: true },
-      { id: 'camille', prenom: 'Camille', pin: '2408' },
-      { id: 'lucas',   prenom: 'Lucas',   pin: '3715' },
-      { id: 'ines',    prenom: 'Inès',    pin: '4829' },
-      { id: 'noah',    prenom: 'Noah',    pin: '5194' },
-      { id: 'chloe',   prenom: 'Chloé',   pin: '6307' },
-      { id: 'theo',    prenom: 'Théo',    pin: '7482' },
-      { id: 'manon',   prenom: 'Manon',   pin: '8561' },
-      { id: 'yanis',   prenom: 'Yanis',   pin: '9236' }
+      { id: 'prof', prenom: 'Prof', pinHash: '9d14025e9b33961e2fe78db4', isProf: true },
+      { id: 'camille', prenom: 'Camille', pinHash: '0d185b172d1ac2102f603f07' },
+      { id: 'lucas', prenom: 'Lucas', pinHash: 'd7f7f1424915b6c11235b003' },
+      { id: 'ines', prenom: 'Inès', pinHash: '9dc0d6ce2cd4b593b891cf77' },
+      { id: 'noah', prenom: 'Noah', pinHash: 'a2538accb8acf0f62231eae7' },
+      { id: 'chloe', prenom: 'Chloé', pinHash: 'ab60e078498f1f71b4f565b8' },
+      { id: 'theo', prenom: 'Théo', pinHash: 'd1a72848bcd0006e42d37195' },
+      { id: 'manon', prenom: 'Manon', pinHash: 'f6968936ff35e202806e420d' },
+      { id: 'yanis', prenom: 'Yanis', pinHash: 'cfe3244bf11ae5e56a1f47c4' }
     ];
 
     /* ========================================================================
@@ -3157,7 +3157,8 @@
         return {
           id: entry.id,
           prenom: entry.prenom,
-          pin: entry.pin,
+          pin: entry.pin || null,
+          pinHash: entry.pinHash || (entry.pin ? SciFmt.hashPin(entry.pin) : null),
           isProf: Boolean(entry.isProf),
           credits: 0,
           ownedLab: ['micro_opt'],
@@ -3334,7 +3335,7 @@
         const u = this.state.users[id];
         const msg = document.getElementById('loginMessage');
         if (!u) { msg.textContent = 'Sélectionnez un profil.'; return; }
-        if (this.pinBuffer !== String(u.pin)) {
+        if (!SciFmt.verifyPin(this.pinBuffer, u)) {
           AudioFX.play('ko');
           msg.textContent = '❌ Code d\'accès incorrect. Vérifie ton code personnel ou demande à ton professeur.';
           this.pinBuffer = ''; this.renderPin();
@@ -4195,12 +4196,13 @@
             return;
           }
           if (e.target.id === 'btnRegenAllPins') {
-            const used = new Set([this.state.users.prof?.pin || '1359']);
+            const used = new Set();
+            const profUser = this.state.users.prof;
             Object.values(this.state.users).forEach(stu => {
               if (stu.isProf) return;
               let p;
-              do { p = String(Math.floor(1000 + Math.random() * 9000)); } while (used.has(p));
-              used.add(p); stu.pin = p;
+              do { p = String(Math.floor(1000 + Math.random() * 9000)); } while (used.has(p) || (profUser && SciFmt.verifyPin(p, profUser)));
+              used.add(p); stu.pin = p; stu.pinHash = SciFmt.hashPin(p);
             });
             this.saveState(); this.renderProfModal();
             this.showToast('🎲 Nouveaux codes individuels uniques générés (pensez à exporter le CSV) !');
@@ -4315,7 +4317,7 @@
           if (editPinId && this.state.users[editPinId]) {
             const np = e.target.value.trim();
             if (/^\d{4}$/.test(np)) {
-              this.state.users[editPinId].pin = np;
+              this.state.users[editPinId].pin = np; this.state.users[editPinId].pinHash = SciFmt.hashPin(np);
               this.saveState();
               this.showToast(`Code de ${this.state.users[editPinId].prenom} mis à jour (${np}).`);
             } else {
