@@ -1,12 +1,13 @@
 /* ============================================================================
-   CORE / SHEETS-SYNC.JS — Synchronisation bidirectionnelle Google Sheets (V12)
-   - Envoi temps réel des sessions élèves (doPost)
-   - Diffusion de la configuration Prof (chapitres ouverts/fermés, PAP/DYS)
+   CORE / SHEETS-SYNC.JS — Synchronisation bidirectionnelle Google Sheets (V12.2)
+   - Envoi temps réel des sessions élèves (doPost -> Journal_Activites + Synthese_Classe)
+   - Pilotage bidirectionnel via l'onglet Config_Classe (cases à cocher natives)
    - Restauration de la progression élève multi-postes (doGet)
    ============================================================================ */
 const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyNUA80gmWLt8bmOwWf4MLGuoXhS5bHaWR5dLvr9a3PqLsBcNxoKRcxQUXWa25MsMFRuw/exec';
 
 const SheetsSync = {
+  _syncing: false,
   getUrl() {
     return (window.App && App.state && App.state.classSettings && App.state.classSettings.sheetsUrl) || DEFAULT_SHEETS_URL || '';
   },
@@ -50,34 +51,62 @@ const SheetsSync = {
   async pushClassConfig() {
     const url = this.getUrl();
     if (!url || !window.App) return false;
+    const cs = App.state.classSettings || {};
+    const students = Object.values(App.state.users || {})
+      .filter(x => !x.isProf)
+      .map(s => ({ id: s.id, prenom: s.prenom, pap: Boolean((cs.adaptedStudents || {})[s.id]) }));
     return await this.sendRow({
       action: 'save_class_config',
       timestamp: new Date().toISOString(),
-      openChapters: App.state.classSettings.openChapters || {},
-      adaptedStudents: App.state.classSettings.adaptedStudents || {}
+      weeklyCap: cs.weeklyCap || '',
+      openChapters: cs.openChapters || {},
+      adaptedStudents: cs.adaptedStudents || {},
+      students
     });
   },
   async pullClassConfig() {
     const url = this.getUrl();
     if (!url || !/^https:\/\/script\.google\.com\//.test(url) || !window.App) return false;
     try {
-      const res = await fetch(`${url}?action=get_config`, { method: 'GET' });
+      const res = await fetch(`${url}?action=get_config&_t=${Date.now()}`, { method: 'GET' });
       if (!res.ok) return false;
       const data = await res.json();
       if (data && data.ok && data.config) {
-        if (data.config.openChapters) App.state.classSettings.openChapters = { ...App.state.classSettings.openChapters, ...data.config.openChapters };
-        if (data.config.adaptedStudents) App.state.classSettings.adaptedStudents = { ...App.state.classSettings.adaptedStudents, ...data.config.adaptedStudents };
+        const cs = App.state.classSettings;
+        if (data.config.openChapters && Object.keys(data.config.openChapters).length > 0) {
+          cs.openChapters = { ...cs.openChapters, ...data.config.openChapters };
+        }
+        if (typeof data.config.weeklyCap === 'string' && data.config.weeklyCap.trim()) {
+          cs.weeklyCap = data.config.weeklyCap.trim();
+        }
+        if (data.config.adaptedStudents) {
+          // Accepte les clés par ID ou par prénom (quand le prof coche directement dans Google Sheets)
+          const byName = {};
+          Object.values(App.state.users || {}).forEach(u => {
+            if (!u.isProf && u.prenom) byName[u.prenom.trim().toLowerCase()] = u.id;
+          });
+          Object.entries(data.config.adaptedStudents).forEach(([k, val]) => {
+            const targetId = App.state.users[k] ? k : byName[String(k).trim().toLowerCase()];
+            if (targetId) cs.adaptedStudents[targetId] = Boolean(val);
+          });
+        }
         App.saveState();
+        if (App.currentUserId) {
+          const banner = document.getElementById('missionSummaryText');
+          if (banner && cs.weeklyCap) banner.textContent = cs.weeklyCap;
+          App.renderObservatorySVG();
+          App.renderStationCards();
+        }
         return true;
       }
-    } catch (e) { /* Silencieux si doGet() pas encore redéployé */ }
+    } catch (e) { /* Silencieux si doGet() indisponible */ }
     return false;
   },
   async pullStudentProgress(u) {
     const url = this.getUrl();
     if (!u || u.isProf || !url || !/^https:\/\/script\.google\.com\//.test(url)) return false;
     try {
-      const res = await fetch(`${url}?action=get_student&eleve=${encodeURIComponent(u.prenom)}`, { method: 'GET' });
+      const res = await fetch(`${url}?action=get_student&eleve=${encodeURIComponent(u.prenom)}&_t=${Date.now()}`, { method: 'GET' });
       if (!res.ok) return false;
       const data = await res.json();
       if (data && data.ok && Array.isArray(data.sessions) && data.sessions.length > 0) {
@@ -99,32 +128,39 @@ const SheetsSync = {
         if (updated && window.App) { App.saveState(); App.updateTopbar(); App.showMap(); }
         return updated;
       }
-    } catch (e) { /* Silencieux si doGet() pas encore redéployé */ }
+    } catch (e) { /* Silencieux si doGet() indisponible */ }
     return false;
   },
   async pushClassSnapshot() {
+    if (this._syncing) return;
     const url = this.getUrl();
     if (!url) { App.showToast('Configurez d\'abord l\'URL Apps Script ci-dessus.'); return; }
-    await this.pushClassConfig();
-    const students = Object.values(App.state.users).filter(x => !x.isProf);
-    let sent = 0;
-    for (const stu of students) {
-      const st = App.computeStats(stu);
-      const ok = await this.sendRow({
-        action: 'class_snapshot',
-        timestamp: new Date().toISOString(),
-        eleve: stu.prenom,
-        rang: st.rank,
-        xp: st.xp,
-        modulesValides: st.totalModules,
-        autonomieTotale: st.totalAutonomy,
-        credits: stu.credits || 0,
-        vaisseau: ShipSVG.tierInfo(stu.equippedLab).title,
-        sprint: stu.sprintBest || 0
+    this._syncing = true;
+    try {
+      await this.pushClassConfig();
+      const students = Object.values(App.state.users).filter(x => !x.isProf);
+      const rows = students.map(stu => {
+        const st = App.computeStats(stu);
+        return {
+          eleve: stu.prenom,
+          rang: st.rank,
+          xp: st.xp,
+          modulesValides: st.totalModules,
+          autonomieTotale: st.totalAutonomy,
+          credits: stu.credits || 0,
+          vaisseau: ShipSVG.tierInfo(stu.equippedLab).title,
+          sprint: stu.sprintBest || 0
+        };
       });
-      if (ok) sent++;
+      await this.sendRow({
+        action: 'class_snapshot_batch',
+        timestamp: new Date().toISOString(),
+        students: rows
+      });
+      App.showToast(`☁️ Synthèse + tableau Config_Classe synchronisés pour ${rows.length} élève(s) !`);
+    } finally {
+      setTimeout(() => { this._syncing = false; }, 1500);
     }
-    App.showToast(`☁️ Synchronisation + config classe envoyées pour ${sent} élève(s) !`);
   }
 };
 window.DEFAULT_SHEETS_URL = DEFAULT_SHEETS_URL;
