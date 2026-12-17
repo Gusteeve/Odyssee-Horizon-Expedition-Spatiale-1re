@@ -3723,8 +3723,9 @@
 
         // Médiathèque intégrée au chapitre
         const medWrap = document.getElementById('stationMediaWrap');
-        if (medWrap && typeof MediaLibrary !== 'undefined') {
-          const chMedia = MediaLibrary.items.filter(it => it.ch === chId);
+        if (medWrap && typeof MEDIA_LIBRARY !== 'undefined') {
+          const chMedia = MEDIA_LIBRARY.filter(it => it.ch === chId);
+          const typeIcon = (t) => t === 'film' ? '🎬' : (t === 'livre' ? '📚' : '📺');
           if (chMedia.length) {
             medWrap.innerHTML = `
               <div class="station-media-strip">
@@ -3733,7 +3734,7 @@
                   <button type="button" class="btn-outline" style="padding:5px 11px; font-size:0.78rem;" data-open-media="${chId}">Ouvrir la Médiathèque →</button>
                 </div>
                 <div class="station-media-pills">
-                  ${chMedia.map(it => `<span class="media-mini-pill" data-open-media="${chId}"><span>${it.icon}</span><strong>${it.title}</strong><span style="opacity:0.72;">(${it.type})</span></span>`).join('')}
+                  ${chMedia.map(it => `<span class="media-mini-pill" data-open-media="${chId}"><span>${typeIcon(it.type)}</span><strong>${it.title}</strong><span style="opacity:0.72;">(${it.type})</span></span>`).join('')}
                 </div>
               </div>`;
           } else {
