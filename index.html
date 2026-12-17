@@ -3360,6 +3360,7 @@
         }
         this.updateTopbar();
         this.showMap();
+        if (u && !u.isProf && window.SheetsSync) SheetsSync.pullStudentProgress(u);
         if (!u.tutorialSeen) {
           setTimeout(() => Tutorial.open(0), 260);
         }
@@ -4342,7 +4343,7 @@
     window.SciCalc = SciCalc;
     window.App = App;
 
-    window.addEventListener('DOMContentLoaded', () => App.init());
+    window.addEventListener('DOMContentLoaded', () => { App.init(); if (window.SheetsSync) SheetsSync.pullClassConfig(); });
   })();
   </script>
 </body>

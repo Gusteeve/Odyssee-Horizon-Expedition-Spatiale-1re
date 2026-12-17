@@ -1,28 +1,42 @@
 /**
- * Odyssée Horizon — Connecteur Google Sheets (Suivi Classe Temps Réel)
+ * Odyssée Horizon — Connecteur Google Sheets Bidirectionnel (V12)
  * ---------------------------------------------------------------------
- * 1. Créez un Google Sheet vierge (ex. "Suivi Odyssée Horizon 1re").
- * 2. Cliquez sur Extensions > Apps Script.
- * 3. Remplacez tout le code par ce fichier et Enregistrez.
- * 4. Cliquez sur Déployer > Nouveau déploiement > Application Web :
- *    - Exécuter en tant que : Moi
- *    - Qui a accès : Tout le monde
- * 5. Copiez l'URL (/exec) obtenue et collez-la dans :
- *    - le Tableau de bord Prof (1359) > Onglet "☁️ Google Sheets", OU
- *    - la constante DEFAULT_SHEETS_URL en haut de index.html avant de publier sur GitHub.
+ * 1. Ouvrez votre Google Sheet > Extensions > Apps Script.
+ * 2. Remplacez tout le code par ce fichier et Enregistrez.
+ * 3. Cliquez sur Déployer > Gérer les déploiements > Modifier (icône crayon)
+ *    > Nouvelle version > Déployer (votre URL /exec reste identique !).
  */
 
 function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
     var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // 1) Sauvegarde de la configuration classe (chapitres ouverts/fermés, PAP/DYS)
+    if (data.action === 'save_class_config') {
+      var cfg = ss.getSheetByName('Config_Classe');
+      if (!cfg) {
+        cfg = ss.insertSheet('Config_Classe');
+        cfg.appendRow(['Cle', 'JSON', 'Mise_a_jour']);
+        cfg.setFrozenRows(1);
+      }
+      var payload = JSON.stringify({
+        openChapters: data.openChapters || {},
+        adaptedStudents: data.adaptedStudents || {}
+      });
+      cfg.getRange(2, 1, 1, 3).setValues([['class_config', payload, data.timestamp || new Date().toISOString()]]);
+      return ContentService.createTextOutput(JSON.stringify({ status: 'ok', saved: 'config' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // 2) Journal des activités élèves
     var sheet = ss.getSheetByName('Journal_Activites');
     if (!sheet) {
       sheet = ss.insertSheet('Journal_Activites');
       sheet.appendRow([
         'Date / Heure', 'Action', 'Élève', 'Rang', 'XP', 'Modules /104',
         'Autonomie', 'Crédits', 'Vaisseau', 'Mode', 'Chapitre', 'Module',
-        'Score', 'Pourcentage (%)', 'Validé'
+        'Score', 'Pourcentage (%)', 'Validé', 'ModKey'
       ]);
       sheet.setFrozenRows(1);
     }
@@ -42,10 +56,11 @@ function doPost(e) {
       data.module || '',
       data.score || '',
       data.pourcentage || '',
-      data.valide || ''
+      data.valide || '',
+      data.modKey || ''
     ]);
 
-    // Mise à jour automatique de l'onglet Synthèse par élève
+    // 3) Synthèse par élève
     var sum = ss.getSheetByName('Synthese_Classe');
     if (!sum) {
       sum = ss.insertSheet('Synthese_Classe');
@@ -69,6 +84,58 @@ function doPost(e) {
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  try {
+    var action = (e && e.parameter && e.parameter.action) || '';
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // Lecture de la config Prof (chapitres ouverts/fermés + PAP/DYS)
+    if (action === 'get_config') {
+      var cfg = ss.getSheetByName('Config_Classe');
+      if (!cfg || cfg.getLastRow() < 2) {
+        return ContentService.createTextOutput(JSON.stringify({ ok: false }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+      var raw = cfg.getRange(2, 2).getValue();
+      return ContentService.createTextOutput(JSON.stringify({ ok: true, config: JSON.parse(raw) }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Restauration de la progression d'un élève (multi-postes)
+    if (action === 'get_student' && e.parameter.eleve) {
+      var target = String(e.parameter.eleve).trim().toLowerCase();
+      var sheet = ss.getSheetByName('Journal_Activites');
+      var sessions = [];
+      var maxXp = 0;
+      if (sheet && sheet.getLastRow() >= 2) {
+        var rows = sheet.getDataRange().getValues();
+        for (var i = 1; i < rows.length; i++) {
+          if (String(rows[i][2]).trim().toLowerCase() === target) {
+            var xp = Number(rows[i][4]) || 0;
+            if (xp > maxXp) maxXp = xp;
+            if (rows[i][15]) {
+              sessions.push({
+                chapitre: rows[i][10],
+                score: rows[i][12],
+                valide: rows[i][14],
+                modKey: rows[i][15]
+              });
+            }
+          }
+        }
+      }
+      return ContentService.createTextOutput(JSON.stringify({ ok: true, maxXp: maxXp, sessions: sessions }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, service: 'Odyssee Horizon V12' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
       .setMimeType(ContentService.MimeType.JSON);
   }
 }
