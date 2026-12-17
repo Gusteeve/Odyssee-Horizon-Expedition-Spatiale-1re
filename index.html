@@ -1600,7 +1600,8 @@
         </div>
 
         <div class="form-group">
-          <label>2. Code d'accès à 4 chiffres :</label>
+          <label id="pinStepLabel">2. Code d'accès à 4 chiffres :</label>
+          <div id="firstLoginBanner" style="display:none; margin-bottom:8px; padding:9px 12px; border-radius:10px; background:rgba(56,189,248,0.14); border:1.5px solid #38BDF8; font-size:0.84rem; font-weight:700; color:#E0F2FE;"></div>
           <div class="pin-display" id="pinDisplay">
             <div class="pin-dot">•</div><div class="pin-dot">•</div><div class="pin-dot">•</div><div class="pin-dot">•</div>
           </div>
@@ -1965,7 +1966,7 @@
   <!-- Dossier core/ : Moteur des questionnaires, visuels réalistes & suivi Google Sheets -->
   <script src="core/helpers.js?v=12"></script>
   <script src="core/visuals.js?v=12"></script>
-  <script src="core/sheets-sync.js?v=12"></script>
+  <script src="core/sheets-sync.js?v=12.3"></script>
   <script src="core/quiz-engine.js?v=12"></script>
   <!-- Chapitres modulaires (1 fichier par chapitre, modifiable indépendamment) -->
   <script src="js/chapters/ch01.js?v=12"></script>
@@ -3340,13 +3341,43 @@
       /* ---- CONNEXION ---- */
       populateLoginSelect() {
         const sel = document.getElementById('studentSelect');
+        if (!sel) return;
+        const prev = sel.value;
         sel.innerHTML = '';
         Object.values(this.state.users).forEach(u => {
           const opt = document.createElement('option');
           opt.value = u.id;
-          opt.textContent = u.isProf ? '👨‍🏫 Prof (Compte Enseignant)' : `👩‍🔬 ${u.prenom}`;
+          const isFirst = !u.isProf && !u.pin && !u.pinHash;
+          opt.textContent = u.isProf ? '👨‍🏫 Prof (Compte Enseignant)' : `👩‍🔬 ${u.prenom}${isFirst ? ' ✨ (1re connexion)' : ''}`;
           sel.appendChild(opt);
         });
+        if (prev && this.state.users[prev]) sel.value = prev;
+        this.updateLoginPinUI();
+      },
+
+      isFirstLoginUser(u) {
+        return Boolean(u && !u.isProf && !u.pin && !u.pinHash);
+      },
+
+      updateLoginPinUI() {
+        const sel = document.getElementById('studentSelect');
+        const banner = document.getElementById('firstLoginBanner');
+        const lbl = document.getElementById('pinStepLabel');
+        if (!sel || !banner || !lbl) return;
+        const u = this.state.users[sel.value];
+        if (this.isFirstLoginUser(u)) {
+          banner.style.display = 'block';
+          if (!this.pendingFirstPin) {
+            banner.innerHTML = '✨ <strong>Première connexion !</strong> Choisis ton code secret à 4 chiffres (note-le bien).';
+            lbl.textContent = '2. Choisis ton futur code à 4 chiffres :';
+          } else {
+            banner.innerHTML = '🔁 <strong>Confirmation :</strong> retape ton nouveau code à 4 chiffres une 2e fois.';
+            lbl.textContent = '2. Confirme ton code à 4 chiffres :';
+          }
+        } else {
+          banner.style.display = 'none';
+          lbl.textContent = '2. Code d\'accès à 4 chiffres :';
+        }
       },
 
       renderPin() {
@@ -3362,6 +3393,54 @@
         const u = this.state.users[id];
         const msg = document.getElementById('loginMessage');
         if (!u) { msg.textContent = 'Sélectionnez un profil.'; return; }
+
+        // Première connexion élève : choix + confirmation du code à 4 chiffres
+        if (this.isFirstLoginUser(u)) {
+          if (!/^\d{4}$/.test(this.pinBuffer)) {
+            msg.textContent = 'Tape exactement 4 chiffres pour créer ton code personnel.';
+            return;
+          }
+          if (!this.pendingFirstPin) {
+            if (this.state.users.prof && SciFmt.verifyPin(this.pinBuffer, this.state.users.prof)) {
+              AudioFX.play('ko');
+              msg.textContent = '❌ Ce code est réservé. Choisis 4 autres chiffres.';
+              this.pinBuffer = ''; this.renderPin();
+              return;
+            }
+            this.pendingFirstPin = this.pinBuffer;
+            this.pinBuffer = ''; this.renderPin();
+            this.updateLoginPinUI();
+            msg.textContent = '✅ Bien noté ! Retape les mêmes 4 chiffres pour confirmer.';
+            AudioFX.play('ok');
+            return;
+          }
+          if (this.pinBuffer !== this.pendingFirstPin) {
+            AudioFX.play('ko');
+            msg.textContent = '❌ Les deux codes ne correspondent pas. Recommence.';
+            this.pendingFirstPin = null;
+            this.pinBuffer = ''; this.renderPin();
+            this.updateLoginPinUI();
+            return;
+          }
+          const chosenPin = this.pinBuffer;
+          u.pin = chosenPin;
+          u.pinHash = SciFmt.hashPin(chosenPin);
+          this.pendingFirstPin = null;
+          this.pinBuffer = ''; this.renderPin();
+          msg.textContent = '';
+          this.saveState();
+          this.populateLoginSelect();
+          if (window.SheetsSync) SheetsSync.pushStudentPin(u, chosenPin);
+          if (document.getElementById('rememberMeCheck').checked) {
+            this.state.rememberedUserId = id;
+            this.saveState();
+          }
+          AudioFX.play('ok');
+          this.showToast(`🔐 Code personnel enregistré pour ${u.prenom} !`);
+          this.loginAs(id);
+          return;
+        }
+
         if (!SciFmt.verifyPin(this.pinBuffer, u)) {
           AudioFX.play('ko');
           msg.textContent = '❌ Code d\'accès incorrect. Vérifie ton code personnel ou demande à ton professeur.';
@@ -3892,7 +3971,7 @@
           tabHtml += `
             <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; align-items:center;">
               <input type="text" id="newStudentName" placeholder="Prénom du nouvel élève..." style="padding:7px 10px; border-radius:8px; border:1.5px solid #CBD5E1; font-size:0.88rem;" />
-              <input type="text" id="newStudentPin" placeholder="Code 4 chiffres (auto si vide)" maxlength="4" style="width:185px; padding:7px 10px; border-radius:8px; border:1.5px solid #CBD5E1; font-size:0.88rem;" />
+              <input type="text" id="newStudentPin" placeholder="Code (vide = 1re co. élève)" maxlength="4" style="width:185px; padding:7px 10px; border-radius:8px; border:1.5px solid #CBD5E1; font-size:0.88rem;" />
               <button type="button" class="btn-primary" id="btnAddStudent" style="padding:7px 13px; font-size:0.84rem;">+ Ajouter élève</button>
               <button type="button" class="btn-outline" id="btnRegenAllPins" style="padding:7px 11px; font-size:0.8rem;">🎲 Nouveaux codes uniques</button>
             </div>
@@ -3915,7 +3994,7 @@
                     const pap = Boolean(cs.adaptedStudents[stu.id]);
                     return `<tr>
                       <td><strong>${stu.prenom}</strong> <span style="font-size:0.74rem;color:var(--ink-muted);">(${st.rank})</span></td>
-                      <td><input type="text" maxlength="4" value="${stu.pin}" data-edit-pin="${stu.id}" style="width:62px; padding:3px 6px; border-radius:6px; border:1px solid #475569; font-family:monospace; font-weight:700; text-align:center;" title="Modifier le code à 4 chiffres" /></td>
+                      <td><input type="text" maxlength="4" value="${stu.pin || ''}" placeholder="1re co." data-edit-pin="${stu.id}" style="width:62px; padding:3px 6px; border-radius:6px; border:1px solid #475569; font-family:monospace; font-weight:700; text-align:center;" title="Modifier le code à 4 chiffres" /></td>
                       <td>⭐ ${st.totalModules}/104</td>
                       <td>★ ${st.totalAutonomy}</td>
                       <td>⚡ ${stu.sprintBest || 0}/10</td>
@@ -4028,7 +4107,8 @@
             }
           });
         });
-        document.getElementById('btnPinClear').addEventListener('click', () => { this.pinBuffer = ''; this.renderPin(); });
+        document.getElementById('btnPinClear').addEventListener('click', () => { this.pinBuffer = ''; this.pendingFirstPin = null; this.renderPin(); this.updateLoginPinUI(); document.getElementById('loginMessage').textContent = ''; });
+        document.getElementById('studentSelect').addEventListener('change', () => { this.pinBuffer = ''; this.pendingFirstPin = null; this.renderPin(); this.updateLoginPinUI(); document.getElementById('loginMessage').textContent = ''; });
         document.getElementById('btnPinSubmit').addEventListener('click', () => this.submitLogin());
 
         // Carte
@@ -4216,12 +4296,12 @@
           if (e.target.id === 'btnAddStudent') {
             const name = document.getElementById('newStudentName').value.trim();
             const rawPin = document.getElementById('newStudentPin').value.trim();
-            const pin = rawPin || String(Math.floor(1000 + Math.random() * 9000));
-            if (!name || !/^\d{4}$/.test(pin)) { this.showToast('Indiquez un prénom et un code à 4 chiffres.'); return; }
+            if (!name || (rawPin && !/^\d{4}$/.test(rawPin))) { this.showToast('Indiquez un prénom (et laissez le code vide pour 1re connexion, ou 4 chiffres).'); return; }
             const id = 'stu_' + Date.now();
-            this.state.users[id] = this.createEmptyUser({ id, prenom: name, pin });
+            this.state.users[id] = this.createEmptyUser({ id, prenom: name, pin: rawPin || null });
             this.saveState(); this.populateLoginSelect(); this.renderProfModal();
-            this.showToast(`Élève ${name} ajouté(e) avec le code ${pin}.`);
+            if (window.SheetsSync) SheetsSync.pushClassConfig({ replaceRoster: true });
+            this.showToast(rawPin ? `Élève ${name} ajouté(e) (code ${rawPin}) et synchronisé ☁️.` : `Élève ${name} ajouté(e) (choisira son code à la 1re connexion) et synchronisé ☁️.`);
             return;
           }
           if (e.target.id === 'btnRegenAllPins') {
@@ -4249,15 +4329,14 @@
               const parts = line.split(/[;,\t]/).map(x => x.trim()).filter(Boolean);
               if (!parts.length) return;
               const prenom = parts[0];
-              let pin = parts[1] && /^\d{4}$/.test(parts[1]) ? parts[1] : '';
-              if (!pin) { do { pin = String(Math.floor(1000 + Math.random() * 9000)); } while (used.has(pin)); }
-              used.add(pin);
+              const pin = parts[1] && /^\d{4}$/.test(parts[1]) ? parts[1] : null;
               const id = 'stu_' + Date.now() + '_' + idx;
               this.state.users[id] = this.createEmptyUser({ id, prenom, pin });
               added++;
             });
             this.saveState(); this.populateLoginSelect(); this.renderProfModal();
-            this.showToast(`📋 ${added} élève(s) importé(s) avec codes individuels !`);
+            if (window.SheetsSync) SheetsSync.pushClassConfig({ replaceRoster: true });
+            this.showToast(`📋 ${added} élève(s) importé(s) et synchronisé(s) ☁️ !`);
             return;
           }
           const delStu = e.target.closest('[data-del-student]');
@@ -4266,7 +4345,8 @@
             if (this.state.users[sid] && !this.state.users[sid].isProf) {
               delete this.state.users[sid];
               this.saveState(); this.populateLoginSelect(); this.renderProfModal();
-              this.showToast('Élève retiré(e) de la liste.');
+              if (window.SheetsSync) SheetsSync.pushClassConfig({ replaceRoster: true });
+              this.showToast('Élève retiré(e) de la liste et synchronisé ☁️.');
             }
             return;
           }
@@ -4345,13 +4425,19 @@
           const editPinId = e.target.getAttribute('data-edit-pin');
           if (editPinId && this.state.users[editPinId]) {
             const np = e.target.value.trim();
-            if (/^\d{4}$/.test(np)) {
+            if (np === '') {
+              this.state.users[editPinId].pin = null; this.state.users[editPinId].pinHash = null;
+              this.saveState(); this.populateLoginSelect();
+              if (window.SheetsSync) SheetsSync.pushStudentPin(this.state.users[editPinId], '');
+              this.showToast(`Code de ${this.state.users[editPinId].prenom} réinitialisé (1re connexion) ☁️.`);
+            } else if (/^\d{4}$/.test(np)) {
               this.state.users[editPinId].pin = np; this.state.users[editPinId].pinHash = SciFmt.hashPin(np);
-              this.saveState();
-              this.showToast(`Code de ${this.state.users[editPinId].prenom} mis à jour (${np}).`);
+              this.saveState(); this.populateLoginSelect();
+              if (window.SheetsSync) SheetsSync.pushStudentPin(this.state.users[editPinId], np);
+              this.showToast(`Code de ${this.state.users[editPinId].prenom} mis à jour (${np}) ☁️.`);
             } else {
-              e.target.value = this.state.users[editPinId].pin;
-              this.showToast('Le code doit contenir exactement 4 chiffres.');
+              e.target.value = this.state.users[editPinId].pin || '';
+              this.showToast('Saisissez 4 chiffres, ou laissez vide pour réinitialiser.');
             }
             return;
           }
