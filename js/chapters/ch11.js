@@ -481,7 +481,7 @@ window.CHAPTERS_DATA[11].m2.push(
   }),
   () => ({
     skillId: 'C11_IRRATIONNEL_12', skillLabel: 'Nature mathématique de 2^(1/12)',
-    prompt: "Le rapport de fréquence d'un demi-ton dans la gamme tempérée est $r = 2^{1/12} \\approx 1{,}0595$. Quelle est la nature mathématique de ce nombre ?",
+    prompt: "Le rapport de fréquence d'un demi-ton dans la gamme tempérée est <em>r</em> = 2¹/¹² ≈ 1,0595. Quelle est la nature mathématique de ce nombre ?",
     type: 'mcq',
     choices: [
       "C'est un nombre irrationnel (il ne peut pas s'écrire comme une fraction d'entiers p/q)",
