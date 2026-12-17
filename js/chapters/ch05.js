@@ -333,12 +333,12 @@ window.CHAPTERS_DATA[5].classeInversee = {
       "prompt": "Quelle est approximativement la valeur de l'albédo moyen de la planète Terre ?",
       "type": "mcq",
       "choices": [
-        "0,30 (30 % du flux solaire est réfléchi)",
-        "0,01 (1 %)",
         "0,90 (90 %)",
-        "1,00 (100 %)"
+        "0,30 (30 % du flux solaire est réfléchi)",
+        "1,00 (100 %)",
+        "0,01 (1 %)"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Environ 30 % du rayonnement solaire incident est renvoyé vers l'espace (nuages, glaces, surfaces claires)."
     },
     {
@@ -347,12 +347,12 @@ window.CHAPTERS_DATA[5].classeInversee = {
       "prompt": "Entre la neige fraîche et l'océan sombre, quelle surface a l'albédo le plus faible ?",
       "type": "mcq",
       "choices": [
-        "L'océan sombre (albédo ~0,07)",
         "La neige fraîche (albédo ~0,85)",
         "Elles ont le même albédo",
+        "L'océan sombre (albédo ~0,07)",
         "Les nuages blancs"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Une surface sombre réfléchit très peu (albédo faible) et absorbe presque toute l'énergie solaire."
     },
     {
@@ -361,12 +361,12 @@ window.CHAPTERS_DATA[5].classeInversee = {
       "prompt": "Sous quelle forme de rayonnement la surface terrestre réémet-elle son énergie thermique ?",
       "type": "mcq",
       "choices": [
-        "Rayonnement infrarouge (autour de 10 µm)",
         "Rayonnement gamma",
+        "Rayons X",
         "Lumière bleue",
-        "Rayons X"
+        "Rayonnement infrarouge (autour de 10 µm)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "À ~15 °C (288 K), le sol terrestre émet dans l'infrarouge moyen (~10 µm)."
     },
     {
@@ -389,12 +389,12 @@ window.CHAPTERS_DATA[5].classeInversee = {
       "prompt": "Quelle serait la température moyenne sur Terre sans l'effet de serre naturel ?",
       "type": "mcq",
       "choices": [
+        "Environ −273 °C",
         "Environ −18 °C",
-        "Environ +15 °C",
         "Environ +50 °C",
-        "Environ −273 °C"
+        "Environ +15 °C"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Sans effet de serre, la Terre serait gelée à −18 °C au lieu de +15 °C en moyenne."
     },
     {
@@ -403,12 +403,12 @@ window.CHAPTERS_DATA[5].classeInversee = {
       "prompt": "À l'équilibre radiatif dynamique, quelle relation lie la puissance solaire absorbée et la puissance IR émise vers l'espace ?",
       "type": "mcq",
       "choices": [
-        "Puissance absorbée = Puissance émise vers l'espace",
         "Puissance absorbée = 2 × Puissance émise",
-        "Puissance absorbée = 0",
-        "Puissance émise = 0"
+        "Puissance émise = 0",
+        "Puissance absorbée = Puissance émise vers l'espace",
+        "Puissance absorbée = 0"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "L'équilibre thermique implique une égalité entre flux absorbé et flux réémis vers l'espace."
     },
     {
@@ -417,12 +417,12 @@ window.CHAPTERS_DATA[5].classeInversee = {
       "prompt": "Quels gaz sont les principaux responsables de l'effet de serre atmosphérique ?",
       "type": "mcq",
       "choices": [
-        "Vapeur d'eau (H₂O), dioxyde de carbone (CO₂) et méthane (CH₄)",
         "Diazote (N₂) et dioxygène (O₂)",
+        "Hydrogène (H₂) uniquement",
         "Argon (Ar) et hélium (He)",
-        "Hydrogène (H₂) uniquement"
+        "Vapeur d'eau (H₂O), dioxyde de carbone (CO₂) et méthane (CH₄)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "H₂O, CO₂ et CH₄ possèdent des liaisons moléculaires capables d'absorber le rayonnement infrarouge."
     },
     {
@@ -432,8 +432,8 @@ window.CHAPTERS_DATA[5].classeInversee = {
       "type": "mcq",
       "choices": [
         "De la somme du rayonnement solaire reçu et du rayonnement infrarouge renvoyé par l'atmosphère",
-        "Uniquement du noyau terrestre",
         "Uniquement du Soleil direct",
+        "Uniquement du noyau terrestre",
         "De la réflexion de la Lune"
       ],
       "answer": 0,
@@ -441,3 +441,48 @@ window.CHAPTERS_DATA[5].classeInversee = {
     }
   ]
 };
+// === V11 : COMPLÉMENTS APPROFONDISSEMENT CIBLÉS (CH.5 — 0 HORS-SUJET) ===
+window.CHAPTERS_DATA[5].m2.push(
+  () => ({
+    skillId: 'C5_GES_JUSTIFY', skillLabel: 'Justification · Mécanisme de l\'effet de serre',
+    prompt: "Expliquez en 1 à 2 phrases comment les gaz à effet de serre (H₂O, CO₂, CH₄) maintiennent une température moyenne de +15 °C sur Terre.",
+    type: 'justify',
+    minGroups: 2,
+    keywordGroups: [
+      { label: 'infrarouge (IR)', terms: ['infrarouge', 'ir'] },
+      { label: 'absorption / réémission', terms: ['absorb', 'reemett', 'renvoi', 'pieg'] },
+      { label: 'surface terrestre', terms: ['terre', 'sol', 'surface', 'atmosphere'] }
+    ],
+    modelAnswer: "L'atmosphère laisse passer le rayonnement solaire, puis les GES absorbent une partie du rayonnement infrarouge émis par la Terre et le réémettent vers la surface.",
+    hints: ["Quel type de rayonnement est émis par la surface terrestre, et que font les GES de ce rayonnement ?"],
+    explanation: "La surface terrestre chauffée émet un rayonnement <strong>infrarouge (IR)</strong> que les gaz à effet de serre <strong>absorbent puis réémettent</strong> en partie vers le sol, réchauffant la Terre de +33 °C."
+  }),
+  () => {
+    const alb = SciFmt.pick([0.25, 0.30, 0.35, 0.40]);
+    const pInc = 340;
+    const pAbs = Math.round(pInc * (1 - alb));
+    return {
+      skillId: 'C5_BILAN_PARAM', skillLabel: 'Puissance absorbée à l\'équilibre (paramétré)',
+      prompt: `Pour une planète recevant en moyenne <strong>${pInc} W/m²</strong> avec un albédo moyen de <strong>${String(alb).replace('.', ',')}</strong>, quelle puissance surfacique (en <strong>W/m²</strong>) doit-elle émettre en infrarouge pour rester à l'équilibre radiatif ?`,
+      type: 'number', unit: 'W/m²', answer: pAbs, displayAnswer: `${pAbs} W/m²`,
+      hints: ["À l'équilibre radiatif, P_émise = P_absorbée = P_incidente × (1 − albédo).", `Calculez ${pInc} × (1 − ${String(alb).replace('.', ',')}).`],
+      explanation: `À l'équilibre : P_émise = P_absorbée = ${pInc} × (1 − ${String(alb).replace('.', ',')}) = <strong>${pAbs} W/m²</strong>.`
+    };
+  },
+  () => ({
+    skillId: 'C5_RETRO_ALBEDO', skillLabel: 'Rétroaction positive de l\'albédo',
+    prompt: "Lorsque la banquise polaire fond sous l'effet du réchauffement climatique, la surface sombre de l'océan est exposée. Quel est l'effet sur le bilan radiatif ?",
+    type: 'mcq',
+    choices: [
+      "L'albédo diminue, la Terre absorbe davantage d'énergie solaire et se réchauffe encore plus",
+      "L'albédo augmente, ce qui refroidit immédiatement la planète",
+      "L'albédo ne change pas car la glace et l'eau liquide réfléchissent autant la lumière",
+      "Le Soleil diminue sa puissance émise pour compenser"
+    ],
+    answer: 0,
+    hints: ["Comparez l'albédo de la glace (~0,8) et celui de l'océan (~0,06)."],
+    explanation: "La fonte de la glace remplace une surface très réfléchissante par un océan sombre : l'albédo baisse, l'absorption solaire augmente (rétroaction climatique positive)."
+  })
+);
+window.CHAPTERS_DATA[5].notions[1].app_skills.push('C5_GES_JUSTIFY');
+window.CHAPTERS_DATA[5].notions[2].app_skills.push('C5_BILAN_PARAM', 'C5_RETRO_ALBEDO');

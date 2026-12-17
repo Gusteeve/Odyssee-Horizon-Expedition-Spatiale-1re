@@ -334,8 +334,8 @@ window.CHAPTERS_DATA[12].classeInversee = {
       "choices": [
         "Le signal analogique est continu (temps et valeurs), le signal numérique est discret (suite de 0 et de 1)",
         "Le signal analogique est composé de 0 et de 1",
-        "Le signal numérique ne peut pas être stocké",
-        "Ils sont strictement identiques"
+        "Ils sont strictement identiques",
+        "Le signal numérique ne peut pas être stocké"
       ],
       "answer": 0,
       "explanation": "Numériser consiste à transformer une grandeur continue en une suite finie de valeurs binaires."
@@ -346,12 +346,12 @@ window.CHAPTERS_DATA[12].classeInversee = {
       "prompt": "En quoi consiste l'échantillonnage d'un signal sonore ?",
       "type": "mcq",
       "choices": [
+        "À convertir le son en image",
         "À prélever la valeur du signal à intervalles de temps réguliers (fréquence f_e)",
         "À supprimer les graves du morceau",
-        "À convertir le son en image",
         "À amplifier le volume sonore"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "L'échantillonnage discrétise le temps à la cadence f_e = 1 / T_e."
     },
     {
@@ -360,12 +360,12 @@ window.CHAPTERS_DATA[12].classeInversee = {
       "prompt": "En quoi consiste la quantification sur n bits ?",
       "type": "mcq",
       "choices": [
-        "À arrondir chaque échantillon à la valeur la plus proche parmi 2ⁿ paliers d'amplitude",
+        "À enregistrer en stéréo",
         "À choisir la durée de la chanson",
-        "À compresser le fichier en MP3",
-        "À enregistrer en stéréo"
+        "À arrondir chaque échantillon à la valeur la plus proche parmi 2ⁿ paliers d'amplitude",
+        "À compresser le fichier en MP3"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "La quantification discrétise l'amplitude sur 2ⁿ niveaux (ex : 16 bits = 65 536 niveaux)."
     },
     {
@@ -374,12 +374,12 @@ window.CHAPTERS_DATA[12].classeInversee = {
       "prompt": "Sous quelle forme sont finalement stockées les valeurs quantifiées dans un ordinateur ?",
       "type": "mcq",
       "choices": [
-        "En code binaire (suite de bits 0 et 1)",
         "En chiffres romains",
+        "En fréquences lumineuses",
         "En ondes continues sur bande magnétique",
-        "En fréquences lumineuses"
+        "En code binaire (suite de bits 0 et 1)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "L'encodage traduit chaque niveau quantifié en un mot binaire de n bits."
     },
     {
@@ -389,9 +389,9 @@ window.CHAPTERS_DATA[12].classeInversee = {
       "type": "mcq",
       "choices": [
         "En augmentant la fréquence d'échantillonnage f_e et le nombre de bits n de quantification",
-        "En diminuant f_e et le nombre de bits",
         "En passant de stéréo à mono",
-        "En réduisant la durée du son"
+        "En réduisant la durée du son",
+        "En diminuant f_e et le nombre de bits"
       ],
       "answer": 0,
       "explanation": "Plus f_e et n sont élevés, plus le signal numérique colle au signal analogique (mais plus le fichier est lourd !)."
@@ -402,12 +402,12 @@ window.CHAPTERS_DATA[12].classeInversee = {
       "prompt": "D'après le critère de Shannon, quelle relation doit respecter f_e par rapport à la fréquence maximale f_max du son ?",
       "type": "mcq",
       "choices": [
+        "f_e = f_max",
         "f_e ≥ 2 × f_max",
         "f_e ≤ f_max / 2",
-        "f_e = f_max",
         "f_e = 8 × f_max"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Il faut échantillonner au moins deux fois plus vite que la plus haute fréquence du signal (d'où 44,1 kHz pour 20 kHz)."
     },
     {
@@ -416,12 +416,12 @@ window.CHAPTERS_DATA[12].classeInversee = {
       "prompt": "Combien de valeurs d'amplitude différentes peut-on coder sur 8 bits ?",
       "type": "mcq",
       "choices": [
-        "2⁸ = 256 niveaux",
         "8 niveaux",
-        "16 niveaux",
-        "80 niveaux"
+        "80 niveaux",
+        "2⁸ = 256 niveaux",
+        "16 niveaux"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "n bits permettent de coder 2ⁿ paliers distincts (2⁸ = 256)."
     },
     {
@@ -430,13 +430,78 @@ window.CHAPTERS_DATA[12].classeInversee = {
       "prompt": "Quelle est la conséquence directe d'une augmentation de f_e et du nombre de bits de quantification ?",
       "type": "mcq",
       "choices": [
-        "La qualité augmente mais la taille du fichier (en octets) augmente aussi",
         "La taille du fichier diminue",
         "La qualité diminue",
-        "La durée du morceau change"
+        "La durée du morceau change",
+        "La qualité augmente mais la taille du fichier (en octets) augmente aussi"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Taille (bits) = f_e × n_bits × voies × durée : meilleure fidélité rime avec fichier plus volumineux (d'où l'utilité de la compression)."
     }
   ]
 };
+// === V11 : COMPLÉMENTS APPROFONDISSEMENT CIBLÉS (CH.12 — 0 HORS-SUJET) ===
+window.CHAPTERS_DATA[12].m2.push(
+  () => {
+    const fMax = SciFmt.pick([4, 8, 15, 20]); // kHz
+    const feMin = fMax * 2;
+    return {
+      skillId: 'C12_SHANNON_PARAM', skillLabel: 'Critère de Shannon (paramétré)',
+      prompt: `Un signal audio contient des fréquences allant jusqu'à <strong>${fMax} kHz</strong>. Quelle est la fréquence d'échantillonnage minimale (en <strong>kHz</strong>) imposée par le théorème de Shannon ?`,
+      type: 'number', unit: 'kHz', answer: feMin, displayAnswer: `${feMin} kHz`,
+      hints: ["Théorème de Shannon : f_e ≥ 2 × f_max.", `Calculez 2 × ${fMax}.`],
+      explanation: `D'après Shannon : f_e ≥ 2 × ${fMax} = <strong>${feMin} kHz</strong>.`
+    };
+  },
+  () => {
+    const bits = SciFmt.pick([4, 8, 10]);
+    const niveaux = Math.pow(2, bits);
+    return {
+      skillId: 'C12_QUANTIF_NIVEAUX_PARAM', skillLabel: 'Nombre de niveaux de quantification (paramétré)',
+      prompt: `Un convertisseur numérique quantifie un signal sonore sur <strong>${bits} bits</strong>. Combien de niveaux d'amplitude distincts (2ⁿ) peut-il coder ?`,
+      type: 'number', unit: 'niveaux', answer: niveaux, displayAnswer: `${niveaux}`,
+      hints: ["Avec n bits, on dispose de 2ⁿ valeurs possibles.", `Calculez 2^${bits}.`],
+      explanation: `Sur ${bits} bits, on code 2^${bits} = <strong>${niveaux} niveaux</strong>.`
+    };
+  },
+  () => {
+    const fe = 10000; // 10 kHz
+    const dur = SciFmt.pick([10, 20, 30, 40]); // secondes
+    const octets = (fe * 16 * dur) / 8; // mono 16 bits = 2 octets/ech -> 20 000 * dur
+    const ko = Math.round(octets / 1000);
+    return {
+      skillId: 'C12_TAILLE_MONO_PARAM', skillLabel: 'Taille d\'un fichier audio mono (paramétré)',
+      prompt: `On enregistre un son <strong>mono</strong> (1 voie) pendant <strong>${dur} s</strong> à fₑ = <strong>10 000 Hz</strong>, quantifié sur <strong>16 bits</strong> (2 octets). Quelle est la taille du fichier en <strong>ko</strong> (1 ko = 1 000 octets) ?`,
+      type: 'number', unit: 'ko', answer: ko, displayAnswer: `${ko} ko`,
+      hints: ["Taille (octets) = f_e × (16/8) × durée × 1.", `Calculez (10 000 × 2 × ${dur}) / 1 000.`],
+      explanation: `Taille = 10 000 × 2 × ${dur} = ${octets} octets = <strong>${ko} ko</strong>.`
+    };
+  },
+  () => ({
+    skillId: 'C12_COMP_PERTE_JUSTIFY', skillLabel: 'Justification · Compression MP3 avec perte',
+    prompt: "Expliquez en 1 à 2 phrases comment un format compressé avec perte (MP3, AAC) réduit fortement la taille d'un fichier audio tout en restant agréable à l'oreille.",
+    type: 'justify',
+    minGroups: 2,
+    keywordGroups: [
+      { label: 'supprime / élimine des données', terms: ['supprim', 'elimin', 'enlev', 'retir', 'effac'] },
+      { label: 'inaudibles / masquées par l\'oreille', terms: ['inaudibl', 'masqu', 'oreille', 'percep', 'psychoacoust', 'impercept'] }
+    ],
+    modelAnswer: "La compression avec perte supprime les fréquences inaudibles ou masquées par d'autres sons plus forts (modèle psychoacoustique de l'oreille humaine).",
+    hints: ["Quelles informations sonores l'algorithme MP3 choisit-il de supprimer sans que l'oreille humaine ne s'en aperçoive ?"],
+    explanation: "Les codecs avec perte (MP3/AAC) exploitent les limites de l'audition humaine en <strong>supprimant les fréquences inaudibles ou masquées</strong> par des sons voisins plus intenses."
+  }),
+  () => {
+    const initMo = SciFmt.pick([30, 40, 50, 60]);
+    const compMo = initMo / 10;
+    return {
+      skillId: 'C12_TAUX_PARAM', skillLabel: 'Taux de compression audio (paramétré)',
+      prompt: `Un fichier WAV de <strong>${initMo} Mo</strong> est compressé en MP3 jusqu'à une taille de <strong>${compMo} Mo</strong>. Quel est le <strong>facteur de réduction</strong> (T_initial / T_compressé) ?`,
+      type: 'number', unit: '', answer: 10, displayAnswer: '10',
+      hints: ["Divisez la taille initiale par la taille finale."],
+      explanation: `${initMo} / ${compMo} = <strong>10</strong> (le fichier est 10 fois plus léger, soit un taux de compression de 10 %).`
+    };
+  }
+);
+window.CHAPTERS_DATA[12].notions[0].app_skills.push('C12_SHANNON_PARAM');
+window.CHAPTERS_DATA[12].notions[1].app_skills.push('C12_QUANTIF_NIVEAUX_PARAM', 'C12_TAILLE_MONO_PARAM');
+window.CHAPTERS_DATA[12].notions[2].app_skills.push('C12_COMP_PERTE_JUSTIFY', 'C12_TAUX_PARAM');

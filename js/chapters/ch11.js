@@ -320,12 +320,12 @@ window.CHAPTERS_DATA[11].classeInversee = {
       "prompt": "Quand dit-on que deux notes musicales sont particulièrement consonantes ?",
       "type": "mcq",
       "choices": [
-        "Lorsque le rapport de leurs fréquences est une fraction simple (comme 2/1 ou 3/2)",
-        "Lorsque leurs fréquences diffèrent de 1 Hz",
         "Lorsque leurs volumes sont égaux",
-        "Lorsque les notes sont jouées très fort"
+        "Lorsque les notes sont jouées très fort",
+        "Lorsque leurs fréquences diffèrent de 1 Hz",
+        "Lorsque le rapport de leurs fréquences est une fraction simple (comme 2/1 ou 3/2)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Les rapports simples (octave 2/1, quinte 3/2) font coïncider de nombreux harmoniques, créant une consonance agréable."
     },
     {
@@ -335,9 +335,9 @@ window.CHAPTERS_DATA[11].classeInversee = {
       "type": "mcq",
       "choices": [
         "Par 2",
-        "Par 3/2",
         "Par 12",
-        "Par 1,5"
+        "Par 1,5",
+        "Par 3/2"
       ],
       "answer": 0,
       "explanation": "Une octave correspond toujours à un doublement de fréquence (rapport 2/1)."
@@ -348,12 +348,12 @@ window.CHAPTERS_DATA[11].classeInversee = {
       "prompt": "Quel est le rapport de fréquences exact d'une quinte pure dans la gamme de Pythagore ?",
       "type": "mcq",
       "choices": [
-        "3/2 (= 1,5)",
         "2/1 (= 2)",
+        "3/2 (= 1,5)",
         "4/3",
         "2^(1/12)"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Pythagore construit ses gammes en enchaînant des quintes pures de rapport 3/2."
     },
     {
@@ -362,12 +362,12 @@ window.CHAPTERS_DATA[11].classeInversee = {
       "prompt": "Pourquoi le cycle des 12 quintes de Pythagore ne retombe-t-il jamais exactement sur une octave ?",
       "type": "mcq",
       "choices": [
-        "Parce que (3/2)¹² ≠ 2⁷ (une puissance de 3 ne peut jamais égaler une puissance de 2)",
+        "Parce que les instruments se désaccordent",
         "Parce que 12 est un nombre pair",
-        "Parce que la musique n'utilise pas les maths",
-        "Parce que les instruments se désaccordent"
+        "Parce que (3/2)¹² ≠ 2⁷ (une puissance de 3 ne peut jamais égaler une puissance de 2)",
+        "Parce que la musique n'utilise pas les maths"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "3¹² = 531 441 est impair alors que 2¹⁹ = 524 288 est pair : le cycle ne boucle jamais exactement."
     },
     {
@@ -376,12 +376,12 @@ window.CHAPTERS_DATA[11].classeInversee = {
       "prompt": "Comment appelle-t-on la dernière quinte fausse qui apparaît dans la gamme de Pythagore à 12 notes ?",
       "type": "mcq",
       "choices": [
-        "La quinte du loup",
-        "L'octave royale",
         "Le timbre pur",
-        "La fondamentale"
+        "La fondamentale",
+        "L'octave royale",
+        "La quinte du loup"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "La quinte du loup est si dissonante qu'elle empêchait de jouer dans certaines tonalités."
     },
     {
@@ -391,9 +391,9 @@ window.CHAPTERS_DATA[11].classeInversee = {
       "type": "mcq",
       "choices": [
         "En 12 demi-tons strictement égaux de rapport 2^(1/12)",
-        "En 7 tons de rapport 3/2",
         "En 10 intervalles égaux",
-        "En supprimant les notes aiguës"
+        "En supprimant les notes aiguës",
+        "En 7 tons de rapport 3/2"
       ],
       "answer": 0,
       "explanation": "Le rapport irrationnel 2^(1/12) ≈ 1,0595 rend tous les demi-tons égaux et permet la transposition libre."
@@ -404,12 +404,12 @@ window.CHAPTERS_DATA[11].classeInversee = {
       "prompt": "Quelle grandeur physique fixe la hauteur (grave/aigu) d'une note de musique ?",
       "type": "mcq",
       "choices": [
+        "La taille de la salle",
         "Sa fréquence fondamentale f₁",
         "Le nombre d'harmoniques uniquement",
-        "L'amplitude du signal",
-        "La taille de la salle"
+        "L'amplitude du signal"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "La hauteur dépend de f₁ (plus f₁ est grande, plus le son est aigu) ; le timbre dépend du spectre d'harmoniques."
     },
     {
@@ -418,13 +418,81 @@ window.CHAPTERS_DATA[11].classeInversee = {
       "prompt": "Quel grand avantage pratique offre la gamme tempérée aux musiciens modernes ?",
       "type": "mcq",
       "choices": [
-        "Pouvoir transposer un morceau dans n'importe quelle tonalité sans réaccorder l'instrument",
+        "Doubler la vitesse du son",
         "Obtenir des quintes égales à exactement 1,5000",
-        "Jouer sans aucune harmonique",
-        "Doubler la vitesse du son"
+        "Pouvoir transposer un morceau dans n'importe quelle tonalité sans réaccorder l'instrument",
+        "Jouer sans aucune harmonique"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Tous les intervalles étant réguliers sur le clavier, toutes les tonalités sonnent juste."
     }
   ]
 };
+// === V11 : COMPLÉMENTS APPROFONDISSEMENT CIBLÉS (CH.11 — 0 HORS-SUJET) ===
+window.CHAPTERS_DATA[11].m2.push(
+  () => {
+    const f1 = SciFmt.pick([200, 220, 260, 300, 440]);
+    const q = Math.round(f1 * 1.5);
+    return {
+      skillId: 'C11_QUINTE_PARAM', skillLabel: 'Calcul d\'une quinte pure (paramétré)',
+      prompt: `Une note a une fréquence fondamentale de <strong>${f1} Hz</strong>. Quelle est la fréquence (en <strong>Hz</strong>) de sa quinte pure (rapport 3/2) ?`,
+      type: 'number', unit: 'Hz', answer: q, displayAnswer: `${q} Hz`,
+      hints: ["Une quinte pure correspond à un rapport de fréquences égal à 3/2 = 1,5.", `Calculez ${f1} × 1,5.`],
+      explanation: `f_quinte = ${f1} × (3/2) = <strong>${q} Hz</strong>.`
+    };
+  },
+  () => ({
+    skillId: 'C11_CONSONANCE_JUSTIFY', skillLabel: 'Justification · Quinte du loup (Pythagore)',
+    prompt: "Expliquez en 1 à 2 phrases pourquoi le cycle des 12 quintes pures de Pythagore ne retombe pas exactement sur un nombre entier d'octaves.",
+    type: 'justify',
+    minGroups: 2,
+    keywordGroups: [
+      { label: 'puissances de 3/2 vs 2', terms: ['3/2', 'puissance', '12', '7', 'impair', 'pair'] },
+      { label: 'écart / quinte du loup / comma', terms: ['loup', 'comma', 'ecart', 'fausse', 'exact', 'jamais egal'] }
+    ],
+    modelAnswer: "Parce que (3/2)^12 ≈ 129,75 n'est jamais exactement égal à 2^7 = 128 (3^12 est impair alors que 2^19 est pair), ce qui crée un décalage appelé quinte du loup.",
+    hints: ["Comparez (3/2)^12 et 2^7 (ou 3^12 impair vs 2^19 pair) et nommez l'écart qui en résulte."],
+    explanation: "Arithmétiquement, <strong>3¹²</strong> (impair) ne peut jamais égaler <strong>2¹⁹</strong> (pair) : (3/2)¹² ≈ 129,75 ≠ 2⁷ = 128, ce qui produit la <strong>quinte du loup</strong>."
+  }),
+  () => {
+    const f0 = SciFmt.pick([220, 440]);
+    const oct = f0 * 2;
+    return {
+      skillId: 'C11_TEMP_DEMITON_PARAM', skillLabel: 'Octave dans la gamme tempérée (paramétré)',
+      prompt: `Dans la gamme tempérée, on monte de <strong>12 demi-tons</strong> (chaque demi-ton multipliant la fréquence par 2¹/¹²) à partir de <strong>${f0} Hz</strong>. Quelle fréquence exacte (en <strong>Hz</strong>) obtient-on ?`,
+      type: 'number', unit: 'Hz', answer: oct, displayAnswer: `${oct} Hz`,
+      hints: ["(2^(1/12))^12 = 2 : 12 demi-tons forment exactement une octave.", `Calculez ${f0} × 2.`],
+      explanation: `12 demi-tons tempérés correspondent à (2¹/¹²)¹² = 2 : ${f0} × 2 = <strong>${oct} Hz</strong>.`
+    };
+  },
+  () => ({
+    skillId: 'C11_TEMP_TRANSPOS', skillLabel: 'Avantage musical de la gamme tempérée',
+    prompt: "Quel est l'avantage décisif de la gamme tempérée (12 demi-tons égaux) pour les instruments à sons fixes comme le piano ?",
+    type: 'mcq',
+    choices: [
+      "Tous les demi-tons ayant le même rapport (2¹/¹²), on peut transposer un morceau dans n'importe quelle tonalité sans quinte du loup",
+      "Toutes les quintes y sont mathématiquement égales à 3/2 exactement",
+      "Elle ne contient que 7 notes par octave au lieu de 12",
+      "Elle supprime totalement les harmoniques du piano"
+    ],
+    answer: 0,
+    hints: ["Que devient l'écart entre deux notes consécutives dans la gamme tempérée ?"],
+    explanation: "Grâce au rapport constant 2¹/¹², tous les intervalles sont identiques quelle que soit la note de départ : la transposition est libre et sans fausse quinte."
+  }),
+  () => ({
+    skillId: 'C11_IRRATIONNEL_12', skillLabel: 'Nature mathématique de 2^(1/12)',
+    prompt: "Le rapport de fréquence d'un demi-ton dans la gamme tempérée est $r = 2^{1/12} \\approx 1{,}0595$. Quelle est la nature mathématique de ce nombre ?",
+    type: 'mcq',
+    choices: [
+      "C'est un nombre irrationnel (il ne peut pas s'écrire comme une fraction d'entiers p/q)",
+      "C'est un entier naturel",
+      "C'est exactement la fraction 3/2",
+      "C'est un nombre négatif"
+    ],
+    answer: 0,
+    hints: ["À la différence des fractions pythagoriciennes (3/2, 4/3), la racine douzième de 2 n'est pas rationnelle."],
+    explanation: "2¹/¹² est un nombre irrationnel : la gamme tempérée sacrifie les fractions rationnelles exactes (sauf l'octave) pour obtenir 12 demi-tons parfaitement égaux."
+  })
+);
+window.CHAPTERS_DATA[11].notions[1].app_skills.push('C11_QUINTE_PARAM', 'C11_CONSONANCE_JUSTIFY');
+window.CHAPTERS_DATA[11].notions[2].app_skills.push('C11_TEMP_DEMITON_PARAM', 'C11_TEMP_TRANSPOS', 'C11_IRRATIONNEL_12');

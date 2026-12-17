@@ -331,12 +331,12 @@ window.CHAPTERS_DATA[6].classeInversee = {
       "prompt": "Que fabrique un végétal chlorophyllien lors de la photosynthèse ?",
       "type": "mcq",
       "choices": [
-        "De la matière organique (biomasse) et du dioxygène (O₂) à partir de CO₂, eau et lumière",
         "Du CO₂ et de l'eau à partir de glucose",
         "Des roches silicatées",
+        "De la matière organique (biomasse) et du dioxygène (O₂) à partir de CO₂, eau et lumière",
         "De l'électricité directe"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "La photosynthèse produit de la matière organique (glucose) et rejette de l'O₂ grâce à l'énergie lumineuse."
     },
     {
@@ -345,12 +345,12 @@ window.CHAPTERS_DATA[6].classeInversee = {
       "prompt": "Quelle transformation énergétique s'opère dans les chloroplastes des feuilles ?",
       "type": "mcq",
       "choices": [
-        "Énergie lumineuse → Énergie chimique",
-        "Énergie chimique → Énergie lumineuse",
         "Énergie mécanique → Énergie nucléaire",
-        "Énergie thermique → Énergie électrique"
+        "Énergie thermique → Énergie électrique",
+        "Énergie chimique → Énergie lumineuse",
+        "Énergie lumineuse → Énergie chimique"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Les liaisons des molécules organiques synthétisées stockent l'énergie solaire sous forme chimique."
     },
     {
@@ -360,9 +360,9 @@ window.CHAPTERS_DATA[6].classeInversee = {
       "type": "mcq",
       "choices": [
         "Le bleu et le rouge",
-        "Le vert uniquement",
         "L'infrarouge uniquement",
-        "Aucune couleur visible"
+        "Aucune couleur visible",
+        "Le vert uniquement"
       ],
       "answer": 0,
       "explanation": "La chlorophylle absorbe le bleu (~440 nm) et le rouge (~660 nm) et réfléchit le vert."
@@ -373,12 +373,12 @@ window.CHAPTERS_DATA[6].classeInversee = {
       "prompt": "Quelle proportion de la puissance solaire reçue par la Terre est utilisée par la photosynthèse ?",
       "type": "mcq",
       "choices": [
-        "Moins de 1 % (environ 0,1 % à l'échelle planétaire)",
-        "Environ 30 %",
         "Environ 50 %",
-        "Plus de 80 %"
+        "Moins de 1 % (environ 0,1 % à l'échelle planétaire)",
+        "Plus de 80 %",
+        "Environ 30 %"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "La photosynthèse ne convertit qu'une infime fraction (< 1 %) de l'énergie solaire incidente."
     },
     {
@@ -387,12 +387,12 @@ window.CHAPTERS_DATA[6].classeInversee = {
       "prompt": "Que devient l'essentiel de l'énergie lumineuse reçue par une feuille qui n'est PAS utilisée pour la photosynthèse ?",
       "type": "mcq",
       "choices": [
-        "Elle est réfléchie, transmise ou dissipée par échauffement et évapotranspiration",
         "Elle disparaît totalement",
         "Elle est transformée en uranium",
+        "Elle est réfléchie, transmise ou dissipée par échauffement et évapotranspiration",
         "Elle gèle la feuille"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "La majeure partie chauffe la feuille, alimente l'évapotranspiration ou est réfléchie/transmise."
     },
     {
@@ -401,12 +401,12 @@ window.CHAPTERS_DATA[6].classeInversee = {
       "prompt": "Comment les cellules libèrent-elles l'énergie chimique stockée dans la matière organique ?",
       "type": "mcq",
       "choices": [
-        "Par respiration cellulaire (avec O₂) ou fermentation (sans O₂)",
-        "Par photosynthèse nocturne",
+        "Par évaporation",
         "Par fusion nucléaire",
-        "Par évaporation"
+        "Par photosynthèse nocturne",
+        "Par respiration cellulaire (avec O₂) ou fermentation (sans O₂)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Respiration et fermentation oxydent le glucose pour fournir l'énergie nécessaire au fonctionnement cellulaire."
     },
     {
@@ -416,9 +416,9 @@ window.CHAPTERS_DATA[6].classeInversee = {
       "type": "mcq",
       "choices": [
         "Elle fournit la matière organique (nourriture) et le dioxygène (O₂) à la base des chaînes alimentaires",
+        "Elle empêche la gravité",
         "Elle chauffe directement les animaux",
-        "Elle fabrique l'eau des océans",
-        "Elle empêche la gravité"
+        "Elle fabrique l'eau des océans"
       ],
       "answer": 0,
       "explanation": "Les végétaux chlorophylliens sont les producteurs primaires qui alimentent les réseaux trophiques."
@@ -429,13 +429,69 @@ window.CHAPTERS_DATA[6].classeInversee = {
       "prompt": "D'où provient l'énergie qui permet à un être humain de maintenir sa température à 37 °C et d'effectuer un effort ?",
       "type": "mcq",
       "choices": [
-        "De l'énergie chimique des aliments (issue initialement de la photosynthèse)",
-        "Directement du bronzage au soleil",
         "De la radioactivité des os",
-        "De l'air azoté respiré"
+        "De l'énergie chimique des aliments (issue initialement de la photosynthèse)",
+        "De l'air azoté respiré",
+        "Directement du bronzage au soleil"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Notre alimentation nous apporte l'énergie chimique convertie par les végétaux à partir du Soleil."
     }
   ]
 };
+// === V11 : COMPLÉMENTS APPROFONDISSEMENT CIBLÉS (CH.6 — 0 HORS-SUJET) ===
+window.CHAPTERS_DATA[6].m2.push(
+  () => {
+    const pSol = SciFmt.pick([200, 250, 300, 400]);
+    const rend = 0.01;
+    const pBio = +(pSol * rend).toFixed(1);
+    return {
+      skillId: 'C6_RENDEMENT_PARAM', skillLabel: 'Calcul de rendement photosynthétique (paramétré)',
+      prompt: `Une prairie reçoit une puissance solaire moyenne de <strong>${pSol} W/m²</strong> et convertit exactement <strong>1 %</strong> de cette puissance en biomasse. Quelle puissance (en <strong>W/m²</strong>) est stockée sous forme chimique ?`,
+      type: 'number', unit: 'W/m²', answer: pBio, displayAnswer: `${String(pBio).replace('.', ',')} W/m²`,
+      hints: ["1 % correspond à un facteur 0,01.", `Calculez ${pSol} × 0,01.`],
+      explanation: `Puissance convertie = ${pSol} × 0,01 = <strong>${String(pBio).replace('.', ',')} W/m²</strong>.`
+    };
+  },
+  () => ({
+    skillId: 'C6_PYRAMIDE_ENERGIE', skillLabel: 'Flux d\'énergie dans les chaînes alimentaires',
+    prompt: "Pourquoi la biomasse disponible diminue-t-elle fortement d'un maillon trophique au suivant (producteurs → herbivores → carnivores) ?",
+    type: 'mcq',
+    choices: [
+      "Parce que chaque organisme dissipe l'essentiel de l'énergie consommée en chaleur et respiration",
+      "Parce que les carnivores ne font pas la respiration cellulaire",
+      "Parce que l'énergie chimique disparaît sans se transformer",
+      "Parce que les végétaux consomment plus de viande que les herbivores"
+    ],
+    answer: 0,
+    hints: ["Que devient la majorité de l'énergie ingérée par un animal (maintien thermique, mouvements, pertes) ?"],
+    explanation: "À chaque maillon, environ 90 % de l'énergie est dissipée (respiration, chaleur, matière non assimilée) : seuls ~10 % passent au niveau trophique suivant."
+  }),
+  () => ({
+    skillId: 'C6_BIOMASSE_JUSTIFY', skillLabel: 'Justification · Rôle des producteurs primaires',
+    prompt: "Expliquez en 1 à 2 phrases pourquoi la photosynthèse des végétaux est indispensable à presque tous les êtres vivants sur Terre.",
+    type: 'justify',
+    minGroups: 2,
+    keywordGroups: [
+      { label: 'énergie lumineuse / solaire', terms: ['solaire', 'lumineu', 'lumiere', 'soleil'] },
+      { label: 'matière organique / énergie chimique', terms: ['organique', 'chimique', 'glucose', 'biomasse'] },
+      { label: 'dioxygène / chaîne alimentaire', terms: ['dioxygene', 'o2', 'chaine alimentaire', 'nourrit', 'trophique'] }
+    ],
+    modelAnswer: "La photosynthèse convertit l'énergie solaire en énergie chimique (matière organique), qui nourrit l'ensemble des chaînes alimentaires et libère du dioxygène.",
+    hints: ["Parlez de la conversion d'énergie (solaire → chimique/matière organique) et des chaînes alimentaires ou du dioxygène."],
+    explanation: "Les organismes chlorophylliens convertissent l'<strong>énergie solaire</strong> en <strong>matière organique (énergie chimique)</strong> à la base des chaînes alimentaires, tout en produisant du dioxygène."
+  }),
+  () => {
+    const kcal = SciFmt.pick([200, 300, 500, 600]);
+    const kj = Math.round(kcal * 4.18);
+    return {
+      skillId: 'C6_KCAL_PARAM', skillLabel: 'Conversion kcal → kJ (paramétré)',
+      prompt: `Un repas apporte <strong>${kcal} kcal</strong>. Sachant que 1 kcal = 4,18 kJ, quelle énergie cela représente-t-il en <strong>kJ</strong> (arrondi à l'unité) ?`,
+      type: 'number', unit: 'kJ', answer: kj, displayAnswer: `${kj} kJ`,
+      hints: ["Multipliez le nombre de kcal par 4,18."],
+      explanation: `${kcal} × 4,18 = <strong>${kj} kJ</strong>.`
+    };
+  }
+);
+window.CHAPTERS_DATA[6].notions[1].app_skills.push('C6_RENDEMENT_PARAM', 'C6_PYRAMIDE_ENERGIE', 'C6_BIOMASSE_JUSTIFY');
+window.CHAPTERS_DATA[6].notions[2].app_skills.push('C6_KCAL_PARAM');

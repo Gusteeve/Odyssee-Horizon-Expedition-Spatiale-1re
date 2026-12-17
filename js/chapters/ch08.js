@@ -325,9 +325,9 @@ window.CHAPTERS_DATA[8].classeInversee = {
       "type": "mcq",
       "choices": [
         "L'ombre circulaire de la Terre sur la Lune lors d'une éclipse de Lune",
-        "Le fait que les rivières coulent vers la mer",
+        "Le nombre de jours dans une semaine",
         "La couleur bleue du ciel",
-        "Le nombre de jours dans une semaine"
+        "Le fait que les rivières coulent vers la mer"
       ],
       "answer": 0,
       "explanation": "Aristote a noté que l'ombre portée par la Terre sur la Lune est toujours un arc de cercle."
@@ -338,12 +338,12 @@ window.CHAPTERS_DATA[8].classeInversee = {
       "prompt": "Quelles deux grandeurs Ératosthène a-t-il utilisées pour calculer la circonférence de la Terre ?",
       "type": "mcq",
       "choices": [
-        "La distance Syène–Alexandrie et l'angle d'ombre α = 7,2° au solstice d'été",
         "La masse de la Terre et sa vitesse",
+        "La distance Syène–Alexandrie et l'angle d'ombre α = 7,2° au solstice d'été",
         "La hauteur des pyramides et le rayon de la Lune",
         "Le temps d'un tour du monde en avion"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Par proportionnalité C / 360° = d / 7,2°, il obtint ~40 000 km dès le IIIe siècle av. J.-C."
     },
     {
@@ -352,12 +352,12 @@ window.CHAPTERS_DATA[8].classeInversee = {
       "prompt": "Quelle méthode géométrique Delambre et Méchain ont-ils utilisée au XVIIIe siècle entre Dunkerque et Barcelone ?",
       "type": "mcq",
       "choices": [
-        "La triangulation (mesure d'angles successifs et loi des sinus)",
+        "Le chronométrage d'un train",
         "Le GPS par satellite",
-        "Un fil à plomb géant",
-        "Le chronométrage d'un train"
+        "La triangulation (mesure d'angles successifs et loi des sinus)",
+        "Un fil à plomb géant"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "La triangulation permet de calculer de longues distances en mesurant principalement des angles entre points élevés."
     },
     {
@@ -366,12 +366,12 @@ window.CHAPTERS_DATA[8].classeInversee = {
       "prompt": "Comment le mètre a-t-il été défini en 1791 grâce à la mesure du méridien terrestre ?",
       "type": "mcq",
       "choices": [
-        "1 / 10 000 000 du quart de méridien (pôle Nord → équateur)",
-        "1 / 1 000 du rayon de la Lune",
+        "1 / 100 de la hauteur de la Tour Eiffel",
         "La distance parcourue par le son en 1 seconde",
-        "1 / 100 de la hauteur de la Tour Eiffel"
+        "1 / 1 000 du rayon de la Lune",
+        "1 / 10 000 000 du quart de méridien (pôle Nord → équateur)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Un quart de méridien vaut ainsi 10 000 km, soit 40 000 km pour un méridien complet."
     },
     {
@@ -381,9 +381,9 @@ window.CHAPTERS_DATA[8].classeInversee = {
       "type": "mcq",
       "choices": [
         "Environ 6 370 km",
-        "Environ 640 km",
+        "Environ 150 000 000 km",
         "Environ 40 000 km",
-        "Environ 150 000 000 km"
+        "Environ 640 km"
       ],
       "answer": 0,
       "explanation": "R = C / (2π) ≈ 40 000 / 6,28 ≈ 6 370 km."
@@ -394,12 +394,12 @@ window.CHAPTERS_DATA[8].classeInversee = {
       "prompt": "Quelles deux coordonnées angulaires repèrent précisément n'importe quel point à la surface de la Terre ?",
       "type": "mcq",
       "choices": [
-        "La latitude (Nord/Sud) et la longitude (Est/Ouest)",
-        "La température et la pression",
         "La vitesse et l'altitude",
-        "Le rayon et la masse"
+        "La latitude (Nord/Sud) et la longitude (Est/Ouest)",
+        "Le rayon et la masse",
+        "La température et la pression"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Latitude par rapport à l'équateur (parallèles) et longitude par rapport au méridien de Greenwich (méridiens)."
     },
     {
@@ -408,12 +408,12 @@ window.CHAPTERS_DATA[8].classeInversee = {
       "prompt": "Comment s'appelle le plus court chemin entre deux points à la surface d'une sphère ?",
       "type": "mcq",
       "choices": [
-        "L'orthodromie (arc de grand cercle)",
+        "La spirale",
         "Le parallèle",
-        "La tangente",
-        "La spirale"
+        "L'orthodromie (arc de grand cercle)",
+        "La tangente"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "L'orthodromie suit un grand cercle de même centre que la Terre."
     },
     {
@@ -422,13 +422,82 @@ window.CHAPTERS_DATA[8].classeInversee = {
       "prompt": "Tous les méridiens terrestres ont-ils la même longueur ?",
       "type": "mcq",
       "choices": [
-        "Oui, ce sont tous des demi-grands cercles (~20 000 km), contrairement aux parallèles qui rétrécissent vers les pôles",
-        "Non, ils rétrécissent vers l'Est",
+        "Non, seul l'équateur est un méridien",
         "Oui, et les parallèles aussi",
-        "Non, seul l'équateur est un méridien"
+        "Non, ils rétrécissent vers l'Est",
+        "Oui, ce sont tous des demi-grands cercles (~20 000 km), contrairement aux parallèles qui rétrécissent vers les pôles"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Tous les méridiens relient les deux pôles et ont la même longueur, alors que les parallèles diminuent de l'équateur aux pôles."
     }
   ]
 };
+// === V11 : COMPLÉMENTS APPROFONDISSEMENT CIBLÉS (CH.8 — 0 HORS-SUJET) ===
+window.CHAPTERS_DATA[8].m2.push(
+  () => {
+    const d = SciFmt.pick([800, 900, 1000]);
+    const angle = SciFmt.pick([7.2, 8, 9]);
+    const circ = Math.round((d * 360) / angle);
+    return {
+      skillId: 'C8_ERAT_PARAM', skillLabel: 'Calcul d\'Ératosthène (paramétré)',
+      prompt: `Deux villes situées sur le même méridien sont distantes de <strong>${d} km</strong>. Au solstice, l'écart angulaire mesuré entre les rayons solaires vaut <strong>${String(angle).replace('.', ',')}°</strong>. Quelle circonférence terrestre (en <strong>km</strong>) en déduit-on ?`,
+      type: 'number', unit: 'km', answer: circ, displayAnswer: `${circ} km`,
+      hints: ["Proportionnalité : Circonférence / 360° = d / angle.", `Calculez (${d} × 360) / ${String(angle).replace('.', ',')}.`],
+      explanation: `Circonférence = (${d} × 360) / ${String(angle).replace('.', ',')} = <strong>${circ} km</strong>.`
+    };
+  },
+  () => {
+    const base = SciFmt.pick([10, 12, 15, 20]);
+    const res = base; // triangle équilatéral ou 30°/30° -> utilisons sin(30°)=0.5 et sin(90°)=1 : c = 2*base
+    const hyp = base * 2;
+    return {
+      skillId: 'C8_SINUS_PARAM', skillLabel: 'Loi des sinus en triangulation (paramétré)',
+      prompt: `Dans un triangle géodésique ABC, le côté opposé à l'angle Â = 30° (sin 30° = 0,5) mesure <strong>${base} km</strong>. Quelle est la longueur (en <strong>km</strong>) du côté opposé à l'angle Ĉ = 90° (sin 90° = 1) ?`,
+      type: 'number', unit: 'km', answer: hyp, displayAnswer: `${hyp} km`,
+      hints: ["Loi des sinus : a / sin(Â) = c / sin(Ĉ).", `Calculez c = ${base} × (1 / 0,5).`],
+      explanation: `D'après la loi des sinus : c = a × sin(90°) / sin(30°) = ${base} / 0,5 = <strong>${hyp} km</strong>.`
+    };
+  },
+  () => ({
+    skillId: 'C8_DELAMBRE_JUSTIFY', skillLabel: 'Justification · Pourquoi la triangulation ?',
+    prompt: "Expliquez en 1 à 2 phrases pourquoi Delambre et Méchain ont utilisé la triangulation (angles + 1 base) plutôt que de mesurer directement Dunkerque–Barcelone à la règle.",
+    type: 'justify',
+    minGroups: 2,
+    keywordGroups: [
+      { label: 'angles plus précis / faciles', terms: ['angle', 'visee', 'precis', 'facile', 'theodolite'] },
+      { label: 'relief / obstacles / longueur', terms: ['obstacle', 'relief', 'montagne', 'riviere', 'long', 'difficile', 'impossib'] },
+      { label: 'une seule base + loi des sinus', terms: ['base', 'sinus', 'triangle', 'calcul'] }
+    ],
+    modelAnswer: "Mesurer 1 000 km au sol est impraticable à cause du relief et des obstacles : la triangulation ne nécessite qu'une courte base au sol et des mesures d'angles précises entre clochers/sommets.",
+    hints: ["Comparez la difficulté de mesurer une distance au sol sur des montagnes/rivières avec la mesure d'angles au viseur."],
+    explanation: "La <strong>triangulation</strong> évite les <strong>obstacles du relief</strong> : il suffit de mesurer avec précision une courte <strong>base</strong> puis des <strong>angles</strong> pour calculer toute la chaîne par la loi des sinus."
+  }),
+  () => {
+    const dLat = SciFmt.pick([10, 15, 20, 30]);
+    const dist = Math.round((dLat / 360) * 40000);
+    return {
+      skillId: 'C8_LAT_KM_PARAM', skillLabel: 'Distance sur un méridien (paramétré)',
+      prompt: `Sachant que la circonférence terrestre vaut environ 40 000 km, quelle distance (en <strong>km</strong>, arrondie à l'unité) sépare deux villes sur le même méridien dont l'écart de latitude est de <strong>${dLat}°</strong> ?`,
+      type: 'number', unit: 'km', answer: dist, displayAnswer: `${dist} km`,
+      hints: ["L = (Δφ / 360) × 40 000 km.", `Calculez (${dLat} / 360) × 40 000.`],
+      explanation: `L = (${dLat} / 360) × 40 000 ≈ <strong>${dist} km</strong> (soit ~111 km par degré de latitude).`
+    };
+  },
+  () => ({
+    skillId: 'C8_ORTHO_VS_LOXO', skillLabel: 'Orthodromie sur une carte plane',
+    prompt: "Pourquoi la trajectoire la plus courte d'un avion Paris–New York apparaît-elle courbée vers le nord (Groenland) sur un planisphère de Mercator ?",
+    type: 'mcq',
+    choices: [
+      "Parce que le plus court chemin sur une sphère est un arc de grand cercle (orthodromie), qui se projette en courbe sur une carte plane",
+      "Parce que les pilotes évitent l'océan Atlantique par sécurité",
+      "Parce que la Terre est plate au niveau de l'équateur",
+      "Parce que le vent souffle toujours vers le pôle Nord"
+    ],
+    answer: 0,
+    hints: ["Une projection plane (Mercator) déforme les distances aux hautes latitudes."],
+    explanation: "Sur une sphère, le plus court chemin est l'arc de grand cercle (orthodromie), qui apparaît incurvé vers les pôles sur une projection plane."
+  })
+);
+window.CHAPTERS_DATA[8].notions[0].app_skills.push('C8_ERAT_PARAM');
+window.CHAPTERS_DATA[8].notions[1].app_skills.push('C8_SINUS_PARAM', 'C8_DELAMBRE_JUSTIFY');
+window.CHAPTERS_DATA[8].notions[2].app_skills.push('C8_LAT_KM_PARAM', 'C8_ORTHO_VS_LOXO');

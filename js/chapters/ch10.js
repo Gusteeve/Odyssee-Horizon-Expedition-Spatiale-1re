@@ -335,12 +335,12 @@ window.CHAPTERS_DATA[10].classeInversee = {
       "prompt": "Sur quel astre est centré le référentiel héliocentrique ?",
       "type": "mcq",
       "choices": [
-        "Le centre du Soleil",
         "Le centre de la Terre",
         "La surface de la Lune",
+        "Le centre du Soleil",
         "Le centre de Mars"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Dans le référentiel héliocentrique (centré sur le Soleil), les orbites des planètes sont des ellipses simples."
     },
     {
@@ -349,12 +349,12 @@ window.CHAPTERS_DATA[10].classeInversee = {
       "prompt": "Pour étudier simplement le mouvement de la Lune ou d'un satellite artificiel, quel référentiel choisit-on ?",
       "type": "mcq",
       "choices": [
-        "Le référentiel géocentrique (centré au centre de la Terre)",
+        "Le référentiel solaire",
         "Le référentiel héliocentrique",
         "Le référentiel de Jupiter",
-        "Le référentiel solaire"
+        "Le référentiel géocentrique (centré au centre de la Terre)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Dans le référentiel géocentrique, la Lune décrit une trajectoire quasi circulaire autour de la Terre."
     },
     {
@@ -365,8 +365,8 @@ window.CHAPTERS_DATA[10].classeInversee = {
       "choices": [
         "Sa période de rotation sur elle-même égale sa période de révolution autour de la Terre (27,3 j)",
         "Elle ne tourne pas sur elle-même",
-        "Elle est plate comme un disque",
-        "Le Soleil éclaire toujours la même face"
+        "Le Soleil éclaire toujours la même face",
+        "Elle est plate comme un disque"
       ],
       "answer": 0,
       "explanation": "C'est la rotation synchrone : un tour sur elle-même dure exactement le même temps qu'un tour autour de la Terre."
@@ -377,12 +377,12 @@ window.CHAPTERS_DATA[10].classeInversee = {
       "prompt": "Qu'est-ce qui explique les différentes phases de la Lune (croissant, quartier, Pleine Lune) ?",
       "type": "mcq",
       "choices": [
+        "Les nuages masquent la Lune",
         "La portion de la face éclairée par le Soleil que l'on voit change selon la position de la Lune autour de la Terre",
-        "L'ombre de la Terre cache la Lune tous les soirs",
         "La Lune s'allume et s'éteint toute seule",
-        "Les nuages masquent la Lune"
+        "L'ombre de la Terre cache la Lune tous les soirs"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "La Lune est toujours éclairée à moitié par le Soleil, mais nous observons cette moitié sous un angle variable."
     },
     {
@@ -391,12 +391,12 @@ window.CHAPTERS_DATA[10].classeInversee = {
       "prompt": "Quelle est la durée d'un cycle complet des phases lunaires (d'une Pleine Lune à la suivante) ?",
       "type": "mcq",
       "choices": [
-        "Environ 29,5 jours",
         "Exactement 24 heures",
-        "365,25 jours",
-        "7 jours"
+        "7 jours",
+        "Environ 29,5 jours",
+        "365,25 jours"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "La lunaison dure ~29,5 jours (légèrement plus que les 27,3 j sidéraux car la Terre avance autour du Soleil)."
     },
     {
@@ -405,12 +405,12 @@ window.CHAPTERS_DATA[10].classeInversee = {
       "prompt": "Lors de quelle phase lunaire une éclipse de Soleil peut-elle se produire ?",
       "type": "mcq",
       "choices": [
-        "Uniquement à la Nouvelle Lune (Soleil – Lune – Terre)",
         "Uniquement à la Pleine Lune",
+        "À n'importe quelle phase",
         "Au Premier Quartier",
-        "À n'importe quelle phase"
+        "Uniquement à la Nouvelle Lune (Soleil – Lune – Terre)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "La Lune doit se situer exactement entre le Soleil et la Terre (Nouvelle Lune)."
     },
     {
@@ -433,13 +433,89 @@ window.CHAPTERS_DATA[10].classeInversee = {
       "prompt": "Pourquoi Mars semble-t-elle parfois reculer dans le ciel (mouvement rétrograde) ?",
       "type": "mcq",
       "choices": [
+        "Parce que la Terre s'arrête",
         "Par effet de perspective lorsque la Terre double Mars sur son orbite intérieure",
         "Parce que Mars change vraiment de sens de rotation",
-        "Parce que la gravité s'inverse",
-        "Parce que la Terre s'arrête"
+        "Parce que la gravité s'inverse"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Le mouvement rétrograde est une apparence dans le référentiel géocentrique due au dépassement de Mars par la Terre."
     }
   ]
 };
+// === V11 : COMPLÉMENTS APPROFONDISSEMENT CIBLÉS (CH.10 — 0 HORS-SUJET) ===
+window.CHAPTERS_DATA[10].m2.push(
+  () => ({
+    skillId: 'C10_VENUS_PHASES', skillLabel: 'Observation décisive de Galilée (Vénus)',
+    prompt: "Pourquoi l'observation des <strong>phases complètes de Vénus</strong> par Galilée (1610) a-t-elle réfuté le modèle géocentrique de Ptolémée ?",
+    type: 'mcq',
+    choices: [
+      "Parce que Vénus ne peut apparaître « pleine » que si elle tourne autour du Soleil (et passe derrière lui par rapport à la Terre)",
+      "Parce que Vénus brille par sa propre lumière nucléaire",
+      "Parce que Vénus tourne autour de la Lune",
+      "Parce que Galilée a vu que Vénus était carrée"
+    ],
+    answer: 0,
+    hints: ["Dans le modèle de Ptolémée, Vénus reste toujours entre la Terre et le Soleil : elle ne peut jamais être vue pleine."],
+    explanation: "Voir Vénus en phase pleine et de petite taille apparente prouve qu'elle passe derrière le Soleil : elle orbite donc autour du Soleil."
+  }),
+  () => ({
+    skillId: 'C10_JUPITER_GALILEE', skillLabel: 'Satellites galiléens de Jupiter',
+    prompt: "En observant quatre lunes tourner autour de Jupiter en 1610, qu'a démontré Galilée ?",
+    type: 'mcq',
+    choices: [
+      "Que la Terre n'est pas l'unique centre de rotation de tous les astres de l'Univers",
+      "Que Jupiter est plus proche de la Terre que la Lune",
+      "Que le Soleil tourne autour de Jupiter",
+      "Que les orbites des planètes sont parfaitement rectangulaires"
+    ],
+    answer: 0,
+    hints: ["Dans le géocentrisme strict, tout devait tourner exclusivement autour de la Terre."],
+    explanation: "Les satellites galiléens (Io, Europe, Ganymède, Callisto) tournent autour de Jupiter, montrant que la Terre n'est pas le centre unique de tous les mouvements célestes."
+  }),
+  () => ({
+    skillId: 'C10_RETRO_JUSTIFY', skillLabel: 'Justification · Mouvement rétrograde de Mars',
+    prompt: "Expliquez en 1 à 2 phrases pourquoi Mars semble parfois reculer dans le ciel (mouvement rétrograde) vue depuis la Terre.",
+    type: 'justify',
+    minGroups: 2,
+    keywordGroups: [
+      { label: 'Terre plus rapide / dépasse Mars', terms: ['rapide', 'double', 'depasse', 'rattrape', 'interieur'] },
+      { label: 'référentiel géocentrique / perspective', terms: ['geocentrique', 'perspective', 'apparent', 'referentiel', 'terrestre'] },
+      { label: 'orbite autour du Soleil', terms: ['soleil', 'orbite', 'heliocentrique'] }
+    ],
+    modelAnswer: "Dans le référentiel géocentrique, la Terre (sur une orbite plus rapide) rattrape et double Mars, créant un effet de perspective apparent où Mars semble reculer.",
+    hints: ["Comparez la vitesse orbitale de la Terre et de Mars et précisez qu'il s'agit d'un effet de perspective dans le référentiel géocentrique."],
+    explanation: "La Terre tourne plus vite autour du Soleil que Mars : lorsqu'elle <strong>double Mars</strong>, un effet de <strong>perspective dans le référentiel géocentrique</strong> fait apparaître une boucle rétrograde."
+  }),
+  () => ({
+    skillId: 'C10_REF_TERR_HELIO', skillLabel: 'Choix du référentiel d\'étude',
+    prompt: "Dans quel référentiel la trajectoire de la Terre est-elle une ellipse presque circulaire décrite en 365,25 jours ?",
+    type: 'mcq',
+    choices: [
+      "Le référentiel héliocentrique (lié au centre du Soleil)",
+      "Le référentiel géocentrique (lié au centre de la Terre)",
+      "Le référentiel terrestre (lié au sol de la salle de classe)",
+      "Le référentiel sélénocentrique (lié à la Lune)"
+    ],
+    answer: 0,
+    hints: ["Pour observer la révolution de la Terre autour du Soleil, où doit se situer l'origine du référentiel ?"],
+    explanation: "La révolution de la Terre autour du Soleil se décrit simplement dans le référentiel héliocentrique (lois de Kepler)."
+  }),
+  () => ({
+    skillId: 'C10_INCLIN_5DEG', skillLabel: 'Condition géométrique des éclipses',
+    prompt: "Quel alignement exact est nécessaire pour observer une <strong>éclipse de Lune</strong> ?",
+    type: 'mcq',
+    choices: [
+      "Soleil — Terre — Lune (à la Pleine Lune, la Lune passe dans l'ombre de la Terre)",
+      "Soleil — Lune — Terre (à la Nouvelle Lune)",
+      "Terre — Soleil — Lune",
+      "Mars — Terre — Lune"
+    ],
+    answer: 0,
+    hints: ["Lors d'une éclipse de Lune, c'est la Terre qui projette son ombre sur la Lune."],
+    explanation: "Une éclipse de Lune survient à la Pleine Lune lorsque la Terre s'interpose exactement entre le Soleil et la Lune."
+  })
+);
+window.CHAPTERS_DATA[10].notions[0].app_skills.push('C10_VENUS_PHASES', 'C10_JUPITER_GALILEE');
+window.CHAPTERS_DATA[10].notions[1].app_skills.push('C10_RETRO_JUSTIFY', 'C10_REF_TERR_HELIO');
+window.CHAPTERS_DATA[10].notions[2].app_skills.push('C10_INCLIN_5DEG');

@@ -320,12 +320,12 @@ window.CHAPTERS_DATA[13].classeInversee = {
       "prompt": "Quelle est la plage approximative des fréquences audibles par l'oreille humaine ?",
       "type": "mcq",
       "choices": [
-        "De 20 Hz à 20 000 Hz (20 kHz)",
         "De 0 Hz à 100 Hz",
-        "De 500 Hz à 2 000 Hz",
-        "De 20 000 Hz à 100 000 Hz"
+        "De 20 Hz à 20 000 Hz (20 kHz)",
+        "De 20 000 Hz à 100 000 Hz",
+        "De 500 Hz à 2 000 Hz"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Les basses fréquences (~20 Hz) sont les sons graves et les hautes (~20 kHz) les sons aigus."
     },
     {
@@ -334,12 +334,12 @@ window.CHAPTERS_DATA[13].classeInversee = {
       "prompt": "Quel est le rôle du pavillon et du conduit auditif (oreille externe) ?",
       "type": "mcq",
       "choices": [
-        "Capter les ondes sonores et les diriger vers le tympan",
         "Produire le message nerveux",
-        "Interpréter les paroles",
-        "Fabriquer les osselets"
+        "Fabriquer les osselets",
+        "Capter les ondes sonores et les diriger vers le tympan",
+        "Interpréter les paroles"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "L'oreille externe canalise les variations de pression de l'air jusqu'au tympan."
     },
     {
@@ -348,12 +348,12 @@ window.CHAPTERS_DATA[13].classeInversee = {
       "prompt": "Quels éléments de l'oreille moyenne transmettent les vibrations du tympan à l'oreille interne ?",
       "type": "mcq",
       "choices": [
-        "Les trois osselets : marteau, enclume et étrier",
         "Les cellules ciliées",
         "Le nerf optique",
-        "Les cordes vocales"
+        "Les cordes vocales",
+        "Les trois osselets : marteau, enclume et étrier"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "La chaîne des 3 osselets amplifie et transmet les vibrations mécaniques jusqu'à la cochlée."
     },
     {
@@ -363,9 +363,9 @@ window.CHAPTERS_DATA[13].classeInversee = {
       "type": "mcq",
       "choices": [
         "Elles transforment les vibrations mécaniques en message nerveux électrique",
-        "Elles bloquent les bruits forts",
+        "Elles régénèrent le tympan",
         "Elles produisent des sons",
-        "Elles régénèrent le tympan"
+        "Elles bloquent les bruits forts"
       ],
       "answer": 0,
       "explanation": "Les cellules ciliées traduisent le mouvement mécanique en influx nerveux envoyé par le nerf auditif."
@@ -376,12 +376,12 @@ window.CHAPTERS_DATA[13].classeInversee = {
       "prompt": "Quelle région du cerveau reçoit le message nerveux auditif pour interpréter voix et musique ?",
       "type": "mcq",
       "choices": [
-        "Le cortex auditif (dans le lobe temporal)",
         "Le cervelet uniquement",
+        "Le cortex auditif (dans le lobe temporal)",
         "La rétine",
         "La moelle épinière"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Le nerf auditif achemine les messages au cortex auditif du lobe temporal."
     },
     {
@@ -390,12 +390,12 @@ window.CHAPTERS_DATA[13].classeInversee = {
       "prompt": "Pourquoi une destruction des cellules ciliées par un son trop fort entraîne-t-elle une perte auditive définitive ?",
       "type": "mcq",
       "choices": [
-        "Parce que les cellules ciliées ne se régénèrent pas chez l'être humain",
         "Parce que l'air ne peut plus vibrer",
         "Parce que les osselets fondent",
+        "Parce que les cellules ciliées ne se régénèrent pas chez l'être humain",
         "Parce que le cerveau oublie les sons"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Notre capital de cellules ciliées est fixe dès la naissance : toute cellule détruite est perdue à jamais."
     },
     {
@@ -404,12 +404,12 @@ window.CHAPTERS_DATA[13].classeInversee = {
       "prompt": "Quels paramètres déterminent le danger d'une exposition sonore au-delà de 80–85 dB ?",
       "type": "mcq",
       "choices": [
-        "Le niveau sonore (dB), la durée d'exposition et la distance à la source",
-        "La couleur des enceintes",
         "Uniquement le style de musique",
-        "L'heure de la journée"
+        "L'heure de la journée",
+        "La couleur des enceintes",
+        "Le niveau sonore (dB), la durée d'exposition et la distance à la source"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Le risque dépend de la dose sonore : plus le niveau est élevé, plus la durée tolérable diminue vite (÷2 tous les +3 dB)."
     },
     {
@@ -419,12 +419,83 @@ window.CHAPTERS_DATA[13].classeInversee = {
       "type": "mcq",
       "choices": [
         "De +3 dB",
-        "Il est multiplié par 2",
         "De +10 dB",
-        "De +30 dB"
+        "De +30 dB",
+        "Il est multiplié par 2"
       ],
       "answer": 0,
       "explanation": "L'échelle des décibels est logarithmique : doubler l'intensité sonore ajoute exactement +3 dB."
     }
   ]
 };
+// === V11 : COMPLÉMENTS APPROFONDISSEMENT CIBLÉS (CH.13 — 0 HORS-SUJET) ===
+window.CHAPTERS_DATA[13].m2.push(
+  () => ({
+    skillId: 'C13_OSSELETS_ROLE', skillLabel: 'Rôle de l\'oreille moyenne (osselets)',
+    prompt: "Quel est le rôle principal de la chaîne des trois osselets (marteau, enclume, étrier) dans l'oreille moyenne ?",
+    type: 'mcq',
+    choices: [
+      "Transmettre et amplifier mécaniquement les vibrations du tympan vers l'oreille interne (cochlée)",
+      "Produire directement les messages nerveux vers le cerveau",
+      "Filtrer les couleurs de la lumière",
+      "Régénérer les cellules ciliées détruites"
+    ],
+    answer: 0,
+    hints: ["L'oreille moyenne assure le couplage mécanique entre l'air (tympan) et le liquide de la cochlée."],
+    explanation: "Les trois osselets transmettent et amplifient les vibrations mécaniques du tympan jusqu'à la fenêtre ovale de la cochlée."
+  }),
+  () => ({
+    skillId: 'C13_CILIEES_JUSTIFY', skillLabel: 'Justification · Surdité irréversible',
+    prompt: "Expliquez en 1 à 2 phrases pourquoi une exposition répétée à des sons très forts (concert, casque à fond) peut entraîner une perte auditive définitive.",
+    type: 'justify',
+    minGroups: 2,
+    keywordGroups: [
+      { label: 'cellules ciliées / cochlée', terms: ['ciliee', 'cochlee', 'oreille interne'] },
+      { label: 'détruites / non régénérables', terms: ['detruit', 'endommage', 'regener', 'renouvel', 'irreversib', 'definiti'] }
+    ],
+    modelAnswer: "Les vibrations trop intenses détruisent les cellules ciliées de la cochlée, qui forment un stock limité et ne se régénèrent pas chez l'humain.",
+    hints: ["Nommez les cellules sensorielles de la cochlée et leur propriété biologique vis-à-vis de la régénération."],
+    explanation: "Les <strong>cellules ciliées</strong> de la cochlée, qui traduisent les vibrations en signaux nerveux, sont <strong>détruites</strong> par les surcharges sonores et <strong>ne se régénèrent pas</strong>."
+  }),
+  () => {
+    const baseDb = SciFmt.pick([70, 75, 80, 85]);
+    const doubled = baseDb + 3;
+    return {
+      skillId: 'C13_DB_ADD_PARAM', skillLabel: 'Addition de 2 sources identiques (paramétré)',
+      prompt: `Une enceinte seule produit un niveau sonore de <strong>${baseDb} dB</strong>. Quel niveau sonore (en <strong>dB</strong>) mesure-t-on si l'on allume une <strong>deuxième enceinte identique</strong> au même endroit ?`,
+      type: 'number', unit: 'dB', answer: doubled, displayAnswer: `${doubled} dB`,
+      hints: ["Doubler l'intensité sonore I ajoute toujours +3 dB (on n'additionne jamais les décibels !).", `Calculez ${baseDb} + 3.`],
+      diagnose(raw) { if (SciFmt.matchNum(raw, baseDb * 2, 0.02)) return "Piège classique : les décibels suivent une échelle logarithmique, on n'additionne pas ! 2 sources identiques = +3 dB."; return null; },
+      explanation: `2 sources identiques ⇒ I est multipliée par 2 ⇒ L augmente de +3 dB : ${baseDb} + 3 = <strong>${doubled} dB</strong>.`
+    };
+  },
+  () => {
+    const step = SciFmt.pick([1, 2, 3]);
+    const db = 85 + step * 3;
+    const h = 8 / Math.pow(2, step);
+    return {
+      skillId: 'C13_DUREE_DIV2_PARAM', skillLabel: 'Durée maximale d\'exposition (paramétré)',
+      prompt: `La durée maximale d'exposition sans risque est de <strong>8 heures à 85 dB</strong>, et elle est divisée par 2 à chaque hausse de +3 dB. Quelle est la durée maximale (en <strong>heures</strong>) à <strong>${db} dB</strong> ?`,
+      type: 'number', unit: 'h', answer: h, displayAnswer: `${h} h`,
+      hints: [`${db} dB = 85 dB + ${step} × 3 dB.`, `Divisez 8 heures par 2^${step} (= ${Math.pow(2, step)}).`],
+      explanation: `Une hausse de +${step * 3} dB divise la durée autorisée par ${Math.pow(2, step)} : 8 / ${Math.pow(2, step)} = <strong>${h} h</strong>.`
+    };
+  },
+  () => ({
+    skillId: 'C13_PROTECTION_CONCERT', skillLabel: 'Gestes de prévention auditive',
+    prompt: "Lors d'un concert à 100 dB, quelle combinaison de comportements protège efficacement votre capital auditif ?",
+    type: 'mcq',
+    choices: [
+      "Porter des bouchons d'oreilles adaptés, s'éloigner des enceintes et faire des pauses au calme",
+      "Se coller aux caissons de basses pour habituer les tympans",
+      "Écouter de la musique forte au casque juste après le concert",
+      "Boire de l'eau froide pour régénérer la cochlée"
+    ],
+    answer: 0,
+    hints: ["Atténuation (bouchons), distance aux enceintes et pauses de récupération."],
+    explanation: "S'éloigner des enceintes, porter des bouchons filtrants et accorder des pauses au calme réduisent fortement la dose sonore reçue par la cochlée."
+  })
+);
+window.CHAPTERS_DATA[13].notions[0].app_skills.push('C13_OSSELETS_ROLE', 'C13_CILIEES_JUSTIFY');
+window.CHAPTERS_DATA[13].notions[1].app_skills.push('C13_DB_ADD_PARAM');
+window.CHAPTERS_DATA[13].notions[2].app_skills.push('C13_DUREE_DIV2_PARAM', 'C13_PROTECTION_CONCERT');

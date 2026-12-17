@@ -347,12 +347,12 @@ window.CHAPTERS_DATA[2].classeInversee = {
       "prompt": "Qu'est-ce qui caractérise un solide cristallin à l'échelle microscopique ?",
       "type": "mcq",
       "choices": [
-        "Un empilement régulier et ordonné d'entités (atomes, ions ou molécules) dans l'espace",
+        "Un état liquide figé",
         "Un empilement totalement désordonné",
-        "L'absence de toute liaison entre atomes",
-        "Un état liquide figé"
+        "Un empilement régulier et ordonné d'entités (atomes, ions ou molécules) dans l'espace",
+        "L'absence de toute liaison entre atomes"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Un cristal est un édifice ordonné obtenu par répétition périodique d'une maille élémentaire."
     },
     {
@@ -361,12 +361,12 @@ window.CHAPTERS_DATA[2].classeInversee = {
       "prompt": "Quel exemple courant correspond à un solide amorphe (structure désordonnée) ?",
       "type": "mcq",
       "choices": [
-        "Le verre ou l'obsidienne",
         "Le cristal de sel (NaCl)",
         "Le diamant",
-        "Le quartz cristallisé"
+        "Le quartz cristallisé",
+        "Le verre ou l'obsidienne"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Le verre et l'obsidienne sont des solides amorphes issus d'un refroidissement trop rapide pour permettre la cristallisation."
     },
     {
@@ -377,8 +377,8 @@ window.CHAPTERS_DATA[2].classeInversee = {
       "choices": [
         "La maille élémentaire",
         "L'isotope",
-        "La cellule plasmique",
-        "Le spectre"
+        "Le spectre",
+        "La cellule plasmique"
       ],
       "answer": 0,
       "explanation": "La maille élémentaire est la brique géométrique de base d'un réseau cristallin."
@@ -389,12 +389,12 @@ window.CHAPTERS_DATA[2].classeInversee = {
       "prompt": "Où sont situés les atomes dans une maille Cubique Simple (CS) ?",
       "type": "mcq",
       "choices": [
-        "Uniquement aux 8 sommets du cube",
         "Aux 8 sommets et au centre des 6 faces",
-        "Uniquement au centre du cube",
-        "Au milieu des 12 arêtes"
+        "Uniquement aux 8 sommets du cube",
+        "Au milieu des 12 arêtes",
+        "Uniquement au centre du cube"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "La maille CS ne comporte des entités qu'aux 8 sommets du cube (Z = 8 × 1/8 = 1)."
     },
     {
@@ -403,12 +403,12 @@ window.CHAPTERS_DATA[2].classeInversee = {
       "prompt": "Où sont placés les atomes dans une maille Cubique à Faces Centrées (CFC) ?",
       "type": "mcq",
       "choices": [
-        "Aux 8 sommets du cube et au centre de chacune des 6 faces",
+        "Uniquement sur une seule face",
         "Uniquement au centre des 6 faces",
-        "Aux 8 sommets et au centre du cube",
-        "Uniquement sur une seule face"
+        "Aux 8 sommets du cube et au centre de chacune des 6 faces",
+        "Aux 8 sommets et au centre du cube"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "La maille CFC possède 8 sommets + 6 centres de faces, soit Z = 4 entités par maille."
     },
     {
@@ -417,12 +417,12 @@ window.CHAPTERS_DATA[2].classeInversee = {
       "prompt": "Pourquoi un cristal de sel (chlorure de sodium) présente-t-il naturellement une forme cubique visible à la loupe ?",
       "type": "mcq",
       "choices": [
-        "Parce que sa forme macroscopique reflète la géométrie cubique de sa maille microscopique",
         "Parce qu'il est taillé industriellement au laser",
         "Parce que l'eau est cubique",
-        "Par pur hasard"
+        "Par pur hasard",
+        "Parce que sa forme macroscopique reflète la géométrie cubique de sa maille microscopique"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "La symétrie macroscopique d'un cristal traduit l'organisation ordonnée de sa maille à l'échelle atomique."
     },
     {
@@ -433,8 +433,8 @@ window.CHAPTERS_DATA[2].classeInversee = {
       "choices": [
         "Par un refroidissement très rapide (trempe)",
         "Par un refroidissement extrêmement lent",
-        "En ajoutant du sel",
-        "En diminuant la lumière"
+        "En diminuant la lumière",
+        "En ajoutant du sel"
       ],
       "answer": 0,
       "explanation": "Un refroidissement rapide fige les atomes avant qu'ils n'aient le temps de s'ordonner en réseau."
@@ -445,12 +445,12 @@ window.CHAPTERS_DATA[2].classeInversee = {
       "prompt": "Entre la maille CS et la maille CFC, laquelle possède le plus grand nombre d'atomes par maille (multiplicité Z) ?",
       "type": "mcq",
       "choices": [
-        "La maille CFC (Z = 4 contre Z = 1 en CS)",
         "La maille CS (Z = 8 contre Z = 4)",
-        "Elles ont la même multiplicité Z = 2",
-        "Aucune ne contient d'atomes"
+        "La maille CFC (Z = 4 contre Z = 1 en CS)",
+        "Aucune ne contient d'atomes",
+        "Elles ont la même multiplicité Z = 2"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Z(CFC) = 8×1/8 + 6×1/2 = 4, contre Z(CS) = 8×1/8 = 1."
     }
   ]

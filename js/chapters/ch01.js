@@ -402,12 +402,12 @@ window.CHAPTERS_DATA[1].classeInversee = {
       "prompt": "Qu'est-ce qui caractérise deux isotopes d'un même élément chimique ?",
       "type": "mcq",
       "choices": [
+        "L'un est un métal et l'autre un gaz",
         "Même numéro atomique Z (protons), mais nombre de masse A (neutrons) différent",
         "Même nombre de neutrons mais Z différent",
-        "Même masse exacte mais charge différente",
-        "L'un est un métal et l'autre un gaz"
+        "Même masse exacte mais charge différente"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Deux isotopes (ex : ¹²C et ¹⁴C) ont le même nombre de protons Z mais un nombre différent de neutrons."
     },
     {
@@ -416,12 +416,12 @@ window.CHAPTERS_DATA[1].classeInversee = {
       "prompt": "Quels deux éléments chimiques dominent largement la matière ordinaire de l'Univers ?",
       "type": "mcq",
       "choices": [
-        "L'hydrogène (H) et l'hélium (He)",
-        "Le fer (Fe) et le silicium (Si)",
+        "L'uranium (U) et le plomb (Pb)",
         "Le carbone (C) et l'oxygène (O)",
-        "L'uranium (U) et le plomb (Pb)"
+        "L'hydrogène (H) et l'hélium (He)",
+        "Le fer (Fe) et le silicium (Si)"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "H (~75 %) et He (~25 %) représentent ~99 % de la masse de matière de l'Univers."
     },
     {
@@ -430,12 +430,12 @@ window.CHAPTERS_DATA[1].classeInversee = {
       "prompt": "Où se forment les éléments chimiques légers comme le carbone ou l'oxygène jusqu'au fer (Z = 26) ?",
       "type": "mcq",
       "choices": [
-        "Au cœur des étoiles par réactions de fusion nucléaire",
+        "Lors de la photosynthèse",
         "Uniquement sur Terre dans les volcans",
         "Dans les centrales nucléaires",
-        "Lors de la photosynthèse"
+        "Au cœur des étoiles par réactions de fusion nucléaire"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "La fusion stellaire fabrique les éléments de l'hélium jusqu'au fer au cœur des étoiles."
     },
     {
@@ -445,8 +445,8 @@ window.CHAPTERS_DATA[1].classeInversee = {
       "type": "mcq",
       "choices": [
         "Lors de l'explosion d'étoiles massives (supernovae)",
-        "Au tout début du Big Bang",
         "Dans les océans terrestres",
+        "Au tout début du Big Bang",
         "Par évaporation des comètes"
       ],
       "answer": 0,
@@ -458,12 +458,12 @@ window.CHAPTERS_DATA[1].classeInversee = {
       "prompt": "Quelle est la différence fondamentale entre fusion nucléaire et fission nucléaire ?",
       "type": "mcq",
       "choices": [
+        "Elles désignent exactement le même phénomène",
         "La fusion assemble deux noyaux légers ; la fission casse un noyau lourd en deux noyaux plus légers",
         "La fission a lieu dans le Soleil et la fusion dans les centrales actuelles",
-        "La fusion ne conserve pas les protons",
-        "Elles désignent exactement le même phénomène"
+        "La fusion ne conserve pas les protons"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Fusion = assemblage de noyaux légers (étoiles) ; Fission = cassure d'un noyau lourd par un neutron (centrales)."
     },
     {
@@ -472,12 +472,12 @@ window.CHAPTERS_DATA[1].classeInversee = {
       "prompt": "Que représente la demi-vie t₁/₂ d'un isotope radioactif ?",
       "type": "mcq",
       "choices": [
-        "La durée au bout de laquelle la moitié des noyaux radioactifs initiaux se sont désintégrés",
         "La durée totale avant que tous les noyaux disparaissent",
-        "La moitié de l'âge d'une étoile",
-        "Le temps nécessaire pour chauffer un noyau"
+        "Le temps nécessaire pour chauffer un noyau",
+        "La durée au bout de laquelle la moitié des noyaux radioactifs initiaux se sont désintégrés",
+        "La moitié de l'âge d'une étoile"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Après une durée t₁/₂, il reste N₀/2 noyaux radioactifs (puis N₀/4 après 2 t₁/₂, etc.)."
     },
     {
@@ -486,12 +486,12 @@ window.CHAPTERS_DATA[1].classeInversee = {
       "prompt": "Pourquoi la quantité de Carbone 14 d'un organisme diminue-t-elle uniquement après sa mort ?",
       "type": "mcq",
       "choices": [
-        "Parce qu'il cesse d'échanger du carbone avec l'atmosphère alors que le ¹⁴C continue de se désintégrer",
-        "Parce que le ¹⁴C n'est pas radioactif chez un être vivant",
         "Parce que le ¹⁴C s'évapore dans l'air",
-        "Parce que l'organisme fabrique du ¹⁴C après sa mort"
+        "Parce que le ¹⁴C n'est pas radioactif chez un être vivant",
+        "Parce que l'organisme fabrique du ¹⁴C après sa mort",
+        "Parce qu'il cesse d'échanger du carbone avec l'atmosphère alors que le ¹⁴C continue de se désintégrer"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Tant qu'il vit, l'organisme renouvelle son ¹⁴C ; à sa mort, le stock n'est plus renouvelé et décroît avec t₁/₂ = 5 730 ans."
     },
     {
@@ -502,8 +502,8 @@ window.CHAPTERS_DATA[1].classeInversee = {
       "choices": [
         "Le nombre total de nucléons A et la charge électrique totale Z",
         "La masse exacte des noyaux uniquement",
-        "Le nombre de molécules chimiques",
-        "La température du milieu"
+        "La température du milieu",
+        "Le nombre de molécules chimiques"
       ],
       "answer": 0,
       "explanation": "Les lois de Soddy imposent la conservation de ΣA (nucléons) et ΣZ (charge)."

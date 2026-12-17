@@ -338,12 +338,12 @@ window.CHAPTERS_DATA[9].classeInversee = {
       "prompt": "Quel est l'âge de la Terre aujourd'hui précisément déterminé par la science ?",
       "type": "mcq",
       "choices": [
+        "75 000 ans",
         "4,57 milliards d'années (4,57 Ga)",
         "40 millions d'années",
-        "75 000 ans",
         "13,8 milliards d'années"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "La Terre s'est formée il y a environ 4,57 milliards d'années (4,57 × 10⁹ ans)."
     },
     {
@@ -352,12 +352,12 @@ window.CHAPTERS_DATA[9].classeInversee = {
       "prompt": "Quel phénomène physique Buffon a-t-il étudié au XVIIIe siècle pour proposer un âge de ~75 000 ans ?",
       "type": "mcq",
       "choices": [
-        "Le temps de refroidissement de sphères de fer chauffées",
         "La radioactivité de l'uranium",
-        "L'expansion de l'Univers",
-        "La dérive des continents"
+        "La dérive des continents",
+        "Le temps de refroidissement de sphères de fer chauffées",
+        "L'expansion de l'Univers"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Buffon a modélisé la Terre comme un globe incandescent qui se refroidit progressivement."
     },
     {
@@ -366,12 +366,12 @@ window.CHAPTERS_DATA[9].classeInversee = {
       "prompt": "Quel ordre de grandeur Lord Kelvin a-t-il calculé au XIXe siècle par conduction thermique ?",
       "type": "mcq",
       "choices": [
-        "Entre 20 et 40 millions d'années (jusqu'à 100 Ma)",
-        "4,57 milliards d'années",
         "6 000 ans",
-        "500 milliards d'années"
+        "4,57 milliards d'années",
+        "500 milliards d'années",
+        "Entre 20 et 40 millions d'années (jusqu'à 100 Ma)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Kelvin obtenait quelques dizaines de millions d'années, bien trop peu pour les géologues et biologistes."
     },
     {
@@ -381,9 +381,9 @@ window.CHAPTERS_DATA[9].classeInversee = {
       "type": "mcq",
       "choices": [
         "La radioactivité naturelle (et la convection du manteau)",
-        "Le rayonnement des étoiles lointaines",
         "Les volcans de la Lune",
-        "La combustion du pétrole"
+        "La combustion du pétrole",
+        "Le rayonnement des étoiles lointaines"
       ],
       "answer": 0,
       "explanation": "La désintégration radioactive à l'intérieur de la Terre fournit de la chaleur et ralentit son refroidissement."
@@ -394,12 +394,12 @@ window.CHAPTERS_DATA[9].classeInversee = {
       "prompt": "Sur quoi s'appuyaient les géologues du XIXe siècle pour contester l'âge trop court de Kelvin ?",
       "type": "mcq",
       "choices": [
+        "La datation au Carbone 14",
         "L'immense épaisseur des strates sédimentaires et la lenteur de l'érosion",
         "Des photographies satellites",
-        "La datation au Carbone 14",
         "La vitesse de la lumière"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "L'accumulation de kilomètres de roches sédimentaires exigeait des centaines de millions d'années."
     },
     {
@@ -408,12 +408,12 @@ window.CHAPTERS_DATA[9].classeInversee = {
       "prompt": "Quel célèbre naturaliste soutenait que l'évolution des espèces nécessitait un temps bien plus long que 20 Ma ?",
       "type": "mcq",
       "choices": [
-        "Charles Darwin",
-        "Isaac Newton",
         "Galilée",
+        "Isaac Newton",
+        "Charles Darwin",
         "Pythagore"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Darwin estimait que la sélection naturelle exigeait des centaines de millions d'années."
     },
     {
@@ -422,12 +422,12 @@ window.CHAPTERS_DATA[9].classeInversee = {
       "prompt": "Pourquoi Clair Patterson (1956) a-t-il daté des météorites primitives (chondrites) pour trouver l'âge de la Terre ?",
       "type": "mcq",
       "choices": [
-        "Elles se sont formées en même temps que la Terre et n'ont pas été recyclées par la tectonique",
         "Elles sont plus faciles à peser",
+        "Les roches terrestres ne sont pas radioactives",
         "Elles contiennent du Carbone 14",
-        "Les roches terrestres ne sont pas radioactives"
+        "Elles se sont formées en même temps que la Terre et n'ont pas été recyclées par la tectonique"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Les météorites primitives conservent la composition isotopique initiale du Système solaire."
     },
     {
@@ -437,12 +437,86 @@ window.CHAPTERS_DATA[9].classeInversee = {
       "type": "mcq",
       "choices": [
         "La datation radiométrique (ex : couple Uranium-Plomb)",
-        "La mesure de la salinité des océans",
+        "La mesure des marées",
         "Le comptage des cernes d'arbres",
-        "La mesure des marées"
+        "La mesure de la salinité des océans"
       ],
       "answer": 0,
       "explanation": "La radiochronologie (U-Pb) fournit une horloge absolue indépendante des phénomènes géologiques de surface."
     }
   ]
 };
+// === V11 : COMPLÉMENTS APPROFONDISSEMENT CIBLÉS (CH.9 — 0 HORS-SUJET) ===
+window.CHAPTERS_DATA[9].m2.push(
+  () => ({
+    skillId: 'C9_KELVIN_JUSTIFY', skillLabel: 'Justification · Erreur du modèle de Lord Kelvin',
+    prompt: "Expliquez en 1 à 2 phrases pourquoi Lord Kelvin (1862) a fortement sous-estimé l'âge de la Terre (20 à 100 Ma au lieu de 4,57 Ga).",
+    type: 'justify',
+    minGroups: 2,
+    keywordGroups: [
+      { label: 'radioactivité interne', terms: ['radioactiv', 'desintegration', 'chaleur interne'] },
+      { label: 'convection du manteau', terms: ['convection', 'manteau', 'conduction'] },
+      { label: 'refroidissement trop rapide', terms: ['refroidi', 'source de chaleur', 'sous-estime', 'solide'] }
+    ],
+    modelAnswer: "Kelvin supposait une Terre solide se refroidissant uniquement par conduction, sans connaître la source de chaleur liée à la radioactivité interne ni les mouvements de convection du manteau.",
+    hints: ["Citez les deux phénomènes physiques internes inconnus de Kelvin : radioactivité et convection mantellique."],
+    explanation: "Kelvin ignorait la <strong>radioactivité naturelle</strong> (qui produit de la chaleur dans le manteau) et la <strong>convection</strong> du manteau (il ne modélisait que la conduction thermique)."
+  }),
+  () => ({
+    skillId: 'C9_CONVECTION_MANTEAU', skillLabel: 'Transferts thermiques dans la Terre',
+    prompt: "Quel mode de transfert thermique, négligé par Lord Kelvin dans son calcul, domine dans le manteau terrestre ?",
+    type: 'mcq',
+    choices: [
+      "La convection (mouvements lents de matière solide chaude qui remonte)",
+      "Le rayonnement électromagnétique visible",
+      "L'évaporation de l'eau des océans",
+      "La fusion nucléaire de l'hydrogène au noyau"
+    ],
+    answer: 0,
+    hints: ["Dans le manteau, la matière rocheuse est animée de lents mouvements ascendants et descendants."],
+    explanation: "La convection mantellique évacue efficacement la chaleur interne, ce qui maintient un fort gradient thermique en surface et faussait le modèle de conduction pure de Kelvin."
+  }),
+  () => ({
+    skillId: 'C9_STRATIGRAPHIE_ORDRE', skillLabel: 'Principe de superposition en stratigraphie',
+    prompt: "Dans une série de strates sédimentaires non déformées, où se trouvent les couches les plus anciennes ?",
+    type: 'mcq',
+    choices: [
+      "À la base (en dessous des couches déposées ultérieurement)",
+      "Au sommet (au-dessus de toutes les autres couches)",
+      "Toujours exactement au milieu de la falaise",
+      "L'ordre des strates ne donne aucune indication chronologique"
+    ],
+    answer: 0,
+    hints: ["Les sédiments se déposent les uns par-dessus les autres au fil du temps."],
+    explanation: "Selon le principe de superposition (Sténon), dans une série non renversée, une strate est plus jeune que celle qu'elle recouvre."
+  }),
+  () => {
+    const ep = SciFmt.pick([2000, 3000, 4000, 5000]); // mètres
+    const taux = 0.0001; // 0,1 mm/an = 1e-4 m/an -> durée = ep / 1e-4 = ep * 1e4 ans = ep/100 Ma
+    const ma = ep / 100;
+    return {
+      skillId: 'C9_TAUX_SEDIM_PARAM', skillLabel: 'Estimation géologique par sédimentation (paramétré)',
+      prompt: `Si une série de strates mesure <strong>${ep} m</strong> d'épaisseur et se dépose au rythme moyen de <strong>0,1 mm/an</strong> (soit 100 m par million d'années), quelle durée (en <strong>millions d'années</strong>) faut-il pour la former ?`,
+      type: 'number', unit: 'Ma', answer: ma, displayAnswer: `${ma} Ma`,
+      hints: ["100 m correspondent à 1 Ma.", `Divisez ${ep} par 100.`],
+      explanation: `Durée = ${ep} m / (100 m/Ma) = <strong>${ma} Ma</strong>.`
+    };
+  },
+  () => ({
+    skillId: 'C9_ZIRCON_U_PB', skillLabel: 'Zircons terrestres vs météorites',
+    prompt: "Pourquoi date-t-on l'âge de la Terre (4,57 Ga) grâce aux météorites (chondrites) plutôt que sur une roche terrestre quelconque ?",
+    type: 'mcq',
+    choices: [
+      "Parce que la tectonique des plaques et l'érosion ont recyclé les roches primitives de la Terre, contrairement aux chondrites formées en même temps",
+      "Parce que les roches terrestres ne contiennent aucun élément radioactif",
+      "Parce que les météorites sont plus jeunes que la croûte terrestre",
+      "Parce que le carbone 14 permet de dater les météorites sur 4,5 milliards d'années"
+    ],
+    answer: 0,
+    hints: ["La Terre est géologiquement active (tectonique, volcanisme, érosion), contrairement aux petits corps primitifs."],
+    explanation: "Les chondrites se sont formées en même temps que la Terre (4,57 Ga) mais n'ont pas subi le recyclage géologique de la croûte terrestre."
+  })
+);
+window.CHAPTERS_DATA[9].notions[0].app_skills.push('C9_KELVIN_JUSTIFY', 'C9_CONVECTION_MANTEAU');
+window.CHAPTERS_DATA[9].notions[1].app_skills.push('C9_STRATIGRAPHIE_ORDRE', 'C9_TAUX_SEDIM_PARAM');
+window.CHAPTERS_DATA[9].notions[2].app_skills.push('C9_ZIRCON_U_PB');

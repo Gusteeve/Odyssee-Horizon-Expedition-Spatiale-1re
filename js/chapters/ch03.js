@@ -357,12 +357,12 @@ window.CHAPTERS_DATA[3].classeInversee = {
       "prompt": "Quel instrument technique a rendu possible la découverte des cellules au XVIIe siècle ?",
       "type": "mcq",
       "choices": [
-        "Le microscope optique",
+        "L'oscilloscope",
         "Le télescope spatial",
         "Le spectromètre de masse",
-        "L'oscilloscope"
+        "Le microscope optique"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Robert Hooke (1665) et Antoni van Leeuwenhoek ont révélé le monde cellulaire grâce aux premiers microscopes optiques."
     },
     {
@@ -372,8 +372,8 @@ window.CHAPTERS_DATA[3].classeInversee = {
       "type": "mcq",
       "choices": [
         "De la division d'une cellule préexistante",
-        "D'une génération spontanée dans l'eau",
         "De la fusion de deux cristaux",
+        "D'une génération spontanée dans l'eau",
         "De l'air atmosphérique"
       ],
       "answer": 0,
@@ -385,12 +385,12 @@ window.CHAPTERS_DATA[3].classeInversee = {
       "prompt": "Qu'a permis de découvrir l'invention du microscope électronique au XXe siècle ?",
       "type": "mcq",
       "choices": [
-        "L'ultrastructure interne des cellules et la bicouche de la membrane plasmique",
         "L'existence des planètes autour du Soleil",
-        "La couleur verte des feuilles uniquement",
-        "La masse de la Terre"
+        "L'ultrastructure interne des cellules et la bicouche de la membrane plasmique",
+        "La masse de la Terre",
+        "La couleur verte des feuilles uniquement"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Grâce à sa résolution nanométrique, le microscope électronique a révélé les organites et la bicouche membranaire."
     },
     {
@@ -399,12 +399,12 @@ window.CHAPTERS_DATA[3].classeInversee = {
       "prompt": "Quelles sont les deux grandes familles de molécules qui composent principalement la membrane plasmique ?",
       "type": "mcq",
       "choices": [
-        "Des lipides (phospholipides) et des protéines",
-        "De l'amidon et du quartz",
         "De l'ADN et du fer",
+        "De l'amidon et du quartz",
+        "Des lipides (phospholipides) et des protéines",
         "De la cellulose et de l'hélium"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "La membrane plasmique est une bicouche de phospholipides dans laquelle sont insérées des protéines."
     },
     {
@@ -413,12 +413,12 @@ window.CHAPTERS_DATA[3].classeInversee = {
       "prompt": "Pourquoi les phospholipides s'organisent-ils spontanément en bicouche dans l'eau ?",
       "type": "mcq",
       "choices": [
-        "Ils possèdent une tête hydrophile (attirée par l'eau) et des queues hydrophobes (qui fuient l'eau)",
+        "Ils sont figés par le froid",
         "Ils sont entièrement solubles dans l'eau",
         "Ils sont aimantés comme du fer",
-        "Ils sont figés par le froid"
+        "Ils possèdent une tête hydrophile (attirée par l'eau) et des queues hydrophobes (qui fuient l'eau)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Les têtes hydrophiles se tournent vers l'eau (intérieur/extérieur) et les queues hydrophobes se regroupent au centre."
     },
     {
@@ -441,12 +441,12 @@ window.CHAPTERS_DATA[3].classeInversee = {
       "prompt": "Quel classement place correctement les structures de la plus petite à la plus grande ?",
       "type": "mcq",
       "choices": [
-        "Atome < Molécule < Organite < Cellule < Organisme",
-        "Cellule < Molécule < Atome < Organisme",
         "Organite < Atome < Cellule < Molécule",
-        "Molécule < Atome < Organisme < Cellule"
+        "Atome < Molécule < Organite < Cellule < Organisme",
+        "Molécule < Atome < Organisme < Cellule",
+        "Cellule < Molécule < Atome < Organisme"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "On passe de l'atome (~0,1 nm) à la molécule (~1 nm), l'organite (~1 µm), la cellule (~10–50 µm) puis l'organisme."
     },
     {
@@ -455,13 +455,54 @@ window.CHAPTERS_DATA[3].classeInversee = {
       "prompt": "Quelle structure est commune à TOUTES les cellules vivantes (bactéries, animaux, végétaux) ?",
       "type": "mcq",
       "choices": [
-        "Une membrane plasmique délimitant un cytoplasme",
         "Un noyau entouré d'une enveloppe",
         "Des chloroplastes verts",
+        "Une membrane plasmique délimitant un cytoplasme",
         "Une coquille calcaire"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Les procaryotes (bactéries) n'ont pas de noyau, mais toutes les cellules possèdent une membrane plasmique et un cytoplasme."
     }
   ]
 };
+// === V11 : COMPLÉMENTS APPROFONDISSEMENT CIBLÉS (CH.3 — 0 HORS-SUJET) ===
+window.CHAPTERS_DATA[3].m2.push(
+  () => ({
+    skillId: 'C3_THEORIE_POSTULAT', skillLabel: 'Postulats de la théorie cellulaire',
+    prompt: "Selon la théorie cellulaire (Schleiden, Schwann, Virchow), quelle affirmation est <strong>exacte</strong> ?",
+    type: 'mcq',
+    choices: [
+      "Tout être vivant est constitué d'une ou plusieurs cellules, et toute cellule provient d'une cellule préexistante",
+      "Les cellules peuvent apparaître spontanément à partir de matière inerte",
+      "Seuls les animaux possèdent des cellules ; les végétaux sont faits de fibres continues",
+      "Une cellule ne peut jamais se diviser pour en former deux autres"
+    ],
+    answer: 0,
+    hints: ["Rappelez-vous les 3 grands principes : unité structurale, unité fonctionnelle, division cellulaire."],
+    explanation: "La théorie cellulaire établit que tout être vivant est formé de cellules issues de la division de cellules préexistantes."
+  }),
+  () => ({
+    skillId: 'C3_MEMBRANE_EPAIS', skillLabel: 'Épaisseur de la membrane plasmique',
+    prompt: "L'épaisseur d'une membrane plasmique est d'environ <strong>7 nm</strong>. Combien cela représente-t-il en <strong>µm</strong> ?",
+    type: 'number', unit: 'µm', answer: 0.007, displayAnswer: '0,007 µm',
+    hints: ["1 µm = 1 000 nm.", "Divisez 7 par 1 000."],
+    diagnose(raw) { if (SciFmt.matchNum(raw, 7000, 0.05)) return "Attention au sens : le nanomètre est 1 000 fois plus petit que le micromètre."; return null; },
+    explanation: "7 nm = 7 / 1 000 µm = <strong>0,007 µm</strong> (invisible au microscope optique, résolution ~0,2 µm)."
+  }),
+  () => ({
+    skillId: 'C3_BICOUCHE_JUSTIFY', skillLabel: 'Justification · Structure de la membrane',
+    prompt: "Expliquez en 1 à 2 phrases pourquoi les phospholipides s'organisent spontanément en <strong>bicouche</strong> dans la membrane plasmique.",
+    type: 'justify',
+    minGroups: 2,
+    keywordGroups: [
+      { label: 'tête hydrophile / eau', terms: ['hydrophile', 'aime eau', 'vers eau', 'milieu aqueux'] },
+      { label: 'queue hydrophobe', terms: ['hydrophobe', 'fuit eau', 'apolaire', 'interieur'] },
+      { label: 'bicouche / double couche', terms: ['bicouche', 'double couche', 'deux couches'] }
+    ],
+    modelAnswer: "Les phospholipides ont une tête hydrophile (tournée vers l'eau) et une queue hydrophobe (qui fuit l'eau), d'où leur organisation en double couche.",
+    hints: ["Mentionnez le comportement des deux pôles du phospholipide face à l'eau : hydrophile et hydrophobe."],
+    explanation: "Chaque phospholipide est amphiphile : ses têtes <strong>hydrophiles</strong> s'orientent vers les milieux aqueux (extérieur et cytoplasme) tandis que ses queues <strong>hydrophobes</strong> se regroupent au cœur de la <strong>bicouche</strong>."
+  })
+);
+window.CHAPTERS_DATA[3].notions[0].app_skills.push('C3_THEORIE_POSTULAT');
+window.CHAPTERS_DATA[3].notions[2].app_skills.push('C3_MEMBRANE_EPAIS', 'C3_BICOUCHE_JUSTIFY');

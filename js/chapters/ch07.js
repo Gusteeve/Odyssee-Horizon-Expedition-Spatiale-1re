@@ -341,12 +341,12 @@ window.CHAPTERS_DATA[7].classeInversee = {
       "prompt": "Quelle est l'origine biologique commune du charbon, du pétrole et du gaz naturel ?",
       "type": "mcq",
       "choices": [
-        "De la biomasse ancienne (issue de la photosynthèse) enfouie et transformée sur des millions d'années",
         "Des minéraux métalliques fondus",
         "Des gaz venus de Jupiter",
-        "De l'eau de mer évaporée"
+        "De l'eau de mer évaporée",
+        "De la biomasse ancienne (issue de la photosynthèse) enfouie et transformée sur des millions d'années"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Les combustibles fossiles sont de la matière organique ancienne piégée dans des sédiments sans O₂."
     },
     {
@@ -356,9 +356,9 @@ window.CHAPTERS_DATA[7].classeInversee = {
       "type": "mcq",
       "choices": [
         "Leur formation prend des millions d'années alors que nous les consommons en quelques décennies",
-        "Ils ne brûlent qu'une seule fois par siècle",
         "Ils n'existent que sur la Lune",
-        "Leur quantité augmente chaque jour"
+        "Leur quantité augmente chaque jour",
+        "Ils ne brûlent qu'une seule fois par siècle"
       ],
       "answer": 0,
       "explanation": "Le rythme d'extraction humaine est sans commune mesure avec la lenteur géologique de leur formation."
@@ -369,12 +369,12 @@ window.CHAPTERS_DATA[7].classeInversee = {
       "prompt": "Quel gaz à effet de serre est massivement libéré lors de la combustion du charbon, du pétrole et du gaz ?",
       "type": "mcq",
       "choices": [
+        "Le diazote (N₂)",
         "Le dioxyde de carbone (CO₂)",
         "Le dioxygène (O₂)",
-        "L'hélium (He)",
-        "Le diazote (N₂)"
+        "L'hélium (He)"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Brûler du carbone fossile rejette du CO₂ stocké depuis des millions d'années, amplifiant le réchauffement climatique."
     },
     {
@@ -383,12 +383,12 @@ window.CHAPTERS_DATA[7].classeInversee = {
       "prompt": "Que produit un panneau solaire photovoltaïque à partir du rayonnement lumineux ?",
       "type": "mcq",
       "choices": [
-        "De l'électricité",
         "Uniquement de l'eau chaude",
         "Du pétrole",
+        "De l'électricité",
         "De la vapeur d'eau"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Les cellules photovoltaïques convertissent directement l'énergie lumineuse en énergie électrique."
     },
     {
@@ -397,12 +397,12 @@ window.CHAPTERS_DATA[7].classeInversee = {
       "prompt": "En quoi l'énergie éolienne et l'énergie hydraulique dépendent-elles indirectement du Soleil ?",
       "type": "mcq",
       "choices": [
-        "Le Soleil crée les vents (chauffage inégal) et le cycle de l'eau (évaporation → pluie → barrages)",
+        "Elles ne dépendent pas du tout du Soleil",
         "Les éoliennes tournent grâce à la lumière directe",
         "Les rivières viennent du Soleil",
-        "Elles ne dépendent pas du tout du Soleil"
+        "Le Soleil crée les vents (chauffage inégal) et le cycle de l'eau (évaporation → pluie → barrages)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "L'énergie solaire met en mouvement l'atmosphère (vents) et l'hydrosphère (pluies alimentant les barrages)."
     },
     {
@@ -412,8 +412,8 @@ window.CHAPTERS_DATA[7].classeInversee = {
       "type": "mcq",
       "choices": [
         "La repousse des arbres réabsorbe par photosynthèse le CO₂ sur une échelle de temps humaine",
-        "Le bois ne contient pas de carbone",
         "Le bois brûle sans dioxygène",
+        "Le bois ne contient pas de carbone",
         "Le bois se forme en 100 millions d'années"
       ],
       "answer": 0,
@@ -425,12 +425,12 @@ window.CHAPTERS_DATA[7].classeInversee = {
       "prompt": "Quel est l'usage principal d'un capteur solaire thermique installé sur un toit ?",
       "type": "mcq",
       "choices": [
+        "Filtrer le CO₂",
         "Chauffer un fluide (eau chaude sanitaire ou chauffage)",
         "Recharger directement une batterie USB",
-        "Produire du vent",
-        "Filtrer le CO₂"
+        "Produire du vent"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Un capteur solaire thermique convertit le rayonnement solaire en énergie thermique (chaleur)."
     },
     {
@@ -439,13 +439,84 @@ window.CHAPTERS_DATA[7].classeInversee = {
       "prompt": "Quel est l'objectif majeur de la transition énergétique actuelle ?",
       "type": "mcq",
       "choices": [
-        "Réduire la part des combustibles fossiles émetteurs de CO₂ au profit de la sobriété et d'énergies bas-carbone",
         "Augmenter la consommation de charbon",
-        "Supprimer totalement l'électricité",
-        "Remplacer le Soleil par des lampes"
+        "Remplacer le Soleil par des lampes",
+        "Réduire la part des combustibles fossiles émetteurs de CO₂ au profit de la sobriété et d'énergies bas-carbone",
+        "Supprimer totalement l'électricité"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Limiter le réchauffement climatique impose de diminuer drastiquement nos émissions de CO₂ fossile."
     }
   ]
 };
+// === V11 : COMPLÉMENTS APPROFONDISSEMENT CIBLÉS (CH.7 — 0 HORS-SUJET) ===
+window.CHAPTERS_DATA[7].m2.push(
+  () => ({
+    skillId: 'C7_ANOXIE_FOSSILE', skillLabel: 'Conditions de formation des combustibles fossiles',
+    prompt: "Quelle condition géologique est indispensable pour qu'une biomasse ancienne se transforme en pétrole ou charbon au lieu de se décomposer entièrement ?",
+    type: 'mcq',
+    choices: [
+      "Un enfouissement rapide en milieu pauvre en dioxygène (anoxique) soumis à forte pression et température",
+      "Une exposition permanente à l'air libre et au vent pendant 10 ans",
+      "Une congélation immédiate dans la banquise pendant un hiver",
+      "Une combustion complète en présence d'un excès de dioxygène"
+    ],
+    answer: 0,
+    hints: ["Que se passe-t-il si la matière organique reste en présence de dioxygène (décomposeurs) ?"],
+    explanation: "Sans dioxygène (milieu anoxique), la matière organique enfouie échappe à la décomposition complète et se transforme lentement (millions d'années) sous l'effet de la pression et de la température."
+  }),
+  () => {
+    const masse = SciFmt.pick([2, 3, 4, 5]);
+    const pc = 43; // MJ/kg gazole
+    const ener = masse * pc;
+    return {
+      skillId: 'C7_PC_PARAM', skillLabel: 'Énergie libérée par combustion (paramétré)',
+      prompt: `Le pouvoir calorifique du gazole est de <strong>43 MJ/kg</strong>. Quelle énergie thermique (en <strong>MJ</strong>) libère la combustion complète de <strong>${masse} kg</strong> de gazole ?`,
+      type: 'number', unit: 'MJ', answer: ener, displayAnswer: `${ener} MJ`,
+      hints: ["Formule : E = m × PC (pouvoir calorifique).", `Calculez ${masse} × 43.`],
+      explanation: `E = ${masse} kg × 43 MJ/kg = <strong>${ener} MJ</strong>.`
+    };
+  },
+  () => ({
+    skillId: 'C7_CO2_BILAN', skillLabel: 'Impact carbone des combustibles fossiles',
+    prompt: "Pourquoi brûler du charbon ou du pétrole perturbe-t-il le cycle du carbone contrairement à une gestion durable du bois ?",
+    type: 'mcq',
+    choices: [
+      "Cela relâche brutalement dans l'atmosphère du carbone piégé dans le sous-sol depuis des millions d'années",
+      "La combustion du pétrole ne produit pas de CO₂, uniquement de l'eau",
+      "Le bois ne contient aucun atome de carbone",
+      "Le charbon absorbe le CO₂ atmosphérique lorsqu'il brûle"
+    ],
+    answer: 0,
+    hints: ["Comparez l'échelle de temps de formation (millions d'années) et celle de la combustion (quelques siècles)."],
+    explanation: "Les combustibles fossiles injectent dans l'atmosphère du carbone fossile stocké depuis des millions d'années, bien plus vite que les puits naturels ne peuvent l'absorber."
+  }),
+  () => ({
+    skillId: 'C7_COMB_JUSTIFY', skillLabel: 'Justification · Origine solaire & non-renouvelable',
+    prompt: "Expliquez en 1 à 2 phrases pourquoi les combustibles fossiles sont qualifiés d'« énergie solaire ancienne non renouvelable ».",
+    type: 'justify',
+    minGroups: 2,
+    keywordGroups: [
+      { label: 'photosynthèse / biomasse ancienne', terms: ['photosynthese', 'biomasse', 'vegeta', 'organisme', 'matiere organique'] },
+      { label: 'millions d\'années / échelle géologique', terms: ['million', 'geologique', 'tres lent', 'lente'] },
+      { label: 'épuisement / consommation rapide', terms: ['epuis', 'vite', 'rapide', 'renouvel'] }
+    ],
+    modelAnswer: "Ils proviennent de biomasse ancienne formée par photosynthèse il y a des millions d'années, et sont consommés infiniment plus vite qu'ils ne se reforment.",
+    hints: ["Reliez leur origine (biomasse/photosynthèse) et leur durée de formation (millions d'années) à notre rythme de consommation."],
+    explanation: "Issus de la <strong>photosynthèse ancienne</strong> enfouie sur des <strong>millions d'années</strong>, les combustibles fossiles sont consommés bien plus vite que leur vitesse de formation géologique."
+  }),
+  () => {
+    const surf = SciFmt.pick([10, 15, 20, 25]);
+    const pElec = Math.round(surf * 1000 * 0.20);
+    return {
+      skillId: 'C7_PV_SURF_PARAM', skillLabel: 'Puissance d\'un champ photovoltaïque (paramétré)',
+      prompt: `Une toiture est équipée de <strong>${surf} m²</strong> de panneaux photovoltaïques de rendement <strong>20 %</strong> recevant un éclairement de <strong>1 000 W/m²</strong>. Quelle puissance électrique (en <strong>W</strong>) est produite ?`,
+      type: 'number', unit: 'W', answer: pElec, displayAnswer: `${pElec} W`,
+      hints: ["P_élec = Surface × Éclairement × Rendement.", `Calculez ${surf} × 1000 × 0,20.`],
+      explanation: `P_élec = ${surf} × 1 000 × 0,20 = <strong>${pElec} W</strong> (soit ${(pElec/1000).toFixed(1).replace('.',',')} kW).`
+    };
+  }
+);
+window.CHAPTERS_DATA[7].notions[0].app_skills.push('C7_ANOXIE_FOSSILE');
+window.CHAPTERS_DATA[7].notions[1].app_skills.push('C7_PC_PARAM', 'C7_CO2_BILAN', 'C7_COMB_JUSTIFY');
+window.CHAPTERS_DATA[7].notions[2].app_skills.push('C7_PV_SURF_PARAM');

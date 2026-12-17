@@ -358,9 +358,9 @@ window.CHAPTERS_DATA[4].classeInversee = {
       "type": "mcq",
       "choices": [
         "E = Δm × c²",
+        "E = Δm × T",
         "E = Δm / c",
-        "E = c / Δm²",
-        "E = Δm × T"
+        "E = c / Δm²"
       ],
       "answer": 0,
       "explanation": "La relation d'Einstein E = Δm·c² montre qu'une petite perte de masse libère une énergie colossale."
@@ -371,12 +371,12 @@ window.CHAPTERS_DATA[4].classeInversee = {
       "prompt": "Comment évolue la longueur d'onde maximale λ_max d'une étoile quand sa température de surface T augmente ?",
       "type": "mcq",
       "choices": [
+        "λ_max devient nulle",
         "λ_max diminue (le spectre se décale vers le bleu)",
         "λ_max augmente (le spectre se décale vers le rouge)",
-        "λ_max ne change pas",
-        "λ_max devient nulle"
+        "λ_max ne change pas"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Comme λ_max × T = 2,9×10⁻³ m·K, λ_max et T sont inversement proportionnelles."
     },
     {
@@ -385,12 +385,12 @@ window.CHAPTERS_DATA[4].classeInversee = {
       "prompt": "Dans la loi de Wien (λ_max · T = 2,9×10⁻³ m·K), en quelle unité doit être exprimée la température T ?",
       "type": "mcq",
       "choices": [
-        "En Kelvin (K)",
-        "En degrés Celsius (°C)",
+        "En Joules (J)",
         "En degrés Fahrenheit (°F)",
-        "En Joules (J)"
+        "En Kelvin (K)",
+        "En degrés Celsius (°C)"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "T doit toujours être en Kelvin : T(K) = T(°C) + 273,15."
     },
     {
@@ -399,12 +399,12 @@ window.CHAPTERS_DATA[4].classeInversee = {
       "prompt": "Quelle est la couleur apparente des étoiles les plus chaudes (T > 10 000 K) ?",
       "type": "mcq",
       "choices": [
-        "Bleue / blanc-bleu",
-        "Rouge sombre",
+        "Noire",
         "Verte fluo",
-        "Noire"
+        "Rouge sombre",
+        "Bleue / blanc-bleu"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Les étoiles les plus chaudes rayonnent intensément dans les courtes longueurs d'onde (bleu/UV)."
     },
     {
@@ -414,9 +414,9 @@ window.CHAPTERS_DATA[4].classeInversee = {
       "type": "mcq",
       "choices": [
         "Environ 5 800 K (≈ 5 500 °C)",
-        "Environ 500 K",
+        "Environ 300 K",
         "Environ 100 000 K",
-        "Environ 300 K"
+        "Environ 500 K"
       ],
       "answer": 0,
       "explanation": "Avec un pic d'émission vers 500 nm, la surface solaire est à ~5 800 K."
@@ -427,12 +427,12 @@ window.CHAPTERS_DATA[4].classeInversee = {
       "prompt": "Pourquoi la puissance solaire reçue par m² est-elle plus faible aux pôles qu'à l'équateur ?",
       "type": "mcq",
       "choices": [
-        "Les rayons arrivent plus inclinés et s'étalent sur une plus grande surface au sol",
         "Les pôles sont 10 fois plus loin du Soleil",
-        "Le Soleil n'éclaire jamais les pôles",
-        "L'air absorbe 100 % du Soleil aux pôles"
+        "Les rayons arrivent plus inclinés et s'étalent sur une plus grande surface au sol",
+        "L'air absorbe 100 % du Soleil aux pôles",
+        "Le Soleil n'éclaire jamais les pôles"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "La sphéricité de la Terre étale un même faisceau lumineux sur une surface plus grande aux hautes latitudes."
     },
     {
@@ -441,12 +441,12 @@ window.CHAPTERS_DATA[4].classeInversee = {
       "prompt": "Qu'est-ce qui explique l'alternance des saisons au cours d'une année ?",
       "type": "mcq",
       "choices": [
-        "L'inclinaison de l'axe de rotation de la Terre (~23,5°)",
+        "La rotation de la Lune",
         "La variation de distance Terre-Soleil",
-        "Les taches solaires",
-        "La rotation de la Lune"
+        "L'inclinaison de l'axe de rotation de la Terre (~23,5°)",
+        "Les taches solaires"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "L'axe incliné de 23,5° fait varier la hauteur du Soleil dans le ciel et la durée du jour selon la période de l'année."
     },
     {
@@ -455,12 +455,12 @@ window.CHAPTERS_DATA[4].classeInversee = {
       "prompt": "De quel unique paramètre dépend le profil spectral d'émission thermique d'un corps noir ?",
       "type": "mcq",
       "choices": [
-        "De sa température de surface T",
-        "De sa masse totale",
         "De sa composition chimique en fer",
-        "De son âge"
+        "De son âge",
+        "De sa masse totale",
+        "De sa température de surface T"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Le spectre d'un corps noir ne dépend que de sa température absolue T."
     }
   ]
