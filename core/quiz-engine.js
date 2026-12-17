@@ -383,6 +383,13 @@ window.QuizEngine = {
           area.innerHTML = `<div class="mcq-grid">${q._shuffled.map((c, i) =>
             `<button type="button" class="mcq-btn" data-mcq-idx="${i}">${String.fromCharCode(65 + i)}. ${c.txt}</button>`
           ).join('')}</div>`;
+        } else if (q.type === 'justify') {
+          const minG = q.minGroups || 2;
+          area.innerHTML = `<div class="justify-wrap">
+            <textarea id="justifyAnswerInput" class="justify-input" rows="3" placeholder="Rédigez votre justification scientifique en 1 à 2 phrases précises..."></textarea>
+            <div class="justify-meta">✍️ Réponse courte attendue (${minG} notion(s) scientifique(s) clé(s) vérifiée(s) automatiquement).</div>
+          </div>`;
+          setTimeout(() => { const inp = document.getElementById('justifyAnswerInput'); if (inp) inp.focus(); }, 50);
         } else {
           area.innerHTML = `<div class="num-input-wrap">
             <input type="text" id="numAnswerInput" class="num-input" placeholder="Votre réponse..." autocomplete="off" inputmode="decimal" />
@@ -456,6 +463,24 @@ window.QuizEngine = {
             if (q._shuffled[idx].origIdx === q.answer) b.classList.add('correct');
             else if (idx === this._selectedMcq && !isCorrect) b.classList.add('wrong');
           });
+        } else if (q.type === 'justify') {
+          const inp = document.getElementById('justifyAnswerInput');
+          rawInput = inp ? inp.value.trim() : '';
+          if (rawInput.length < 8) { this.showToast('Rédigez au moins une courte phrase scientifique avant de valider.'); return; }
+          if (inp) inp.disabled = true;
+          const norm = rawInput.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+          const groups = q.keywordGroups || [];
+          let hitCount = 0;
+          const chips = groups.map(grp => {
+            const label = grp.label || grp[0];
+            const terms = Array.isArray(grp) ? grp : (grp.terms || []);
+            const ok = terms.some(t => norm.includes(t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()));
+            if (ok) hitCount++;
+            return `<span class="kw-chip ${ok ? 'hit' : 'miss'}">${ok ? '✓' : '•'} ${label}</span>`;
+          });
+          const minG = q.minGroups || Math.min(2, groups.length || 1);
+          isCorrect = hitCount >= minG;
+          q._justifyChips = chips.join('');
         } else {
           const inp = document.getElementById('numAnswerInput');
           rawInput = inp ? inp.value.trim() : '';
@@ -497,7 +522,7 @@ window.QuizEngine = {
         fb.className = 'logbook-feedback ' + (isCorrect ? 'ok' : 'ko');
         fb.style.display = 'block';
         document.getElementById('logbookTitle').textContent = isCorrect ? '✅ Exact ! Protocole validé.' : '❌ Réponse inexacte — Analyse dans le Carnet de Labo';
-        const expectedDisp = q.type === 'mcq' ? q.choices[q.answer] : (q.displayAnswer || String(q.answer));
+        const expectedDisp = q.type === 'mcq' ? q.choices[q.answer] : (q.type === 'justify' ? (q.modelAnswer || q.displayAnswer || 'Justification scientifique') + (q._justifyChips ? `<div style="margin-top:6px;">${q._justifyChips}</div>` : '') : (q.displayAnswer || String(q.answer)));
         document.getElementById('logbookAnswerLine').innerHTML = isCorrect
           ? `Réponse confirmée : <strong>${expectedDisp}</strong>`
           : `Réponse attendue : <strong>${expectedDisp}</strong>${diagMsg ? `<div style="margin-top:6px;padding:8px 10px;background:#FEF3C7;color:#78350F;border-radius:8px;font-weight:600;">🔎 Diagnostic : ${diagMsg}</div>` : ''}`;
