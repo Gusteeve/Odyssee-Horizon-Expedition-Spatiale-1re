@@ -136,7 +136,18 @@ if (!sandbox.App.session || sandbox.App.session.questions.length !== 3) {
   errors.push(`startRemediation expected 3 questions, got ${sandbox.App.session?.questions?.length}`);
 }
 
-console.log(`Smoke Test V11 Summary:
+
+// 5. V12 checks: hashed PINs (no plaintext 1359), unit-tolerant matchNum, autoDiagnoseNum, MEDIA_LIBRARY strip, 13/13 justify
+if (html.includes("'1359'") || html.includes('"1359"')) errors.push('Prof PIN 1359 found in plaintext in index.html!');
+if (!sandbox.SciFmt.verifyPin('1359', sandbox.App.state.users.prof)) errors.push('Prof PIN 1359 SHA-256 verification failed!');
+if (!sandbox.SciFmt.matchNum('460 000 ppm', 460000)) errors.push('matchNum failed on "460 000 ppm"');
+if (!sandbox.SciFmt.matchNum('240 W/m²', 240)) errors.push('matchNum failed on "240 W/m²"');
+if (!sandbox.SciFmt.autoDiagnoseNum('46000', 460000)) errors.push('autoDiagnoseNum failed on factor-10 error');
+sandbox.App.openStation(1);
+if (!elements['stationMediaWrap'].innerHTML.includes('Culture Sci')) errors.push('Culture Sci strip still empty in openStation(1)!');
+if (justifyCount < 13) errors.push(`Expected >= 13 justify questions (1 per chapter), got ${justifyCount}`);
+
+console.log(`Smoke Test V12 Summary:
   - Assets checked: ${assetRefs.length + 1} OK
   - Chapters: 13/13 | Notions: ${totalNotions}/39 | Fallback notions: ${fallbackNotions}
   - Video QCM answer===0 ratio: ${vidAns0}/${vidTotal} (${Math.round(100*vidAns0/vidTotal)}%)
@@ -147,4 +158,4 @@ if (errors.length) {
   for (const e of errors) console.error('  ❌', e);
   process.exit(1);
 }
-console.log('✅ SMOKE TEST V11 PASSED 100%!');
+console.log('✅ SMOKE TEST V12 PASSED 100%!');
