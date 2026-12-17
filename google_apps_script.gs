@@ -20,7 +20,7 @@ function doPost(e) {
     if (!sheet) {
       sheet = ss.insertSheet('Journal_Activites');
       sheet.appendRow([
-        'Date / Heure', 'Action', 'Élève', 'Rang', 'XP', 'Modules /52',
+        'Date / Heure', 'Action', 'Élève', 'Rang', 'XP', 'Modules /104',
         'Autonomie', 'Crédits', 'Vaisseau', 'Mode', 'Chapitre', 'Module',
         'Score', 'Pourcentage (%)', 'Validé'
       ]);
@@ -49,7 +49,7 @@ function doPost(e) {
     var sum = ss.getSheetByName('Synthese_Classe');
     if (!sum) {
       sum = ss.insertSheet('Synthese_Classe');
-      sum.appendRow(['Élève', 'Dernière activité', 'Rang', 'XP', 'Modules /52', 'Autonomie', 'Crédits', 'Vaisseau']);
+      sum.appendRow(['Élève', 'Dernière activité', 'Rang', 'XP', 'Modules /104', 'Autonomie', 'Crédits', 'Vaisseau']);
       sum.setFrozenRows(1);
     }
     var vals = sum.getDataRange().getValues();

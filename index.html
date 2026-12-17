@@ -1644,7 +1644,7 @@
       <div class="map-legend">
         <span>🔒 Chapitre fermé par le prof</span>
         <span>🛰️ Station ouverte (4 modules + 1 Défi Labo)</span>
-        <span>🌟 Halo doré : 4/4 modules validés (+3 🔬 bonus)</span>
+        <span>🌟 Halo doré : 8/8 étapes validées (+3 🔬 bonus)</span>
         <span>🏆 Défi Labo résolu</span>
       </div>
 
@@ -1665,7 +1665,7 @@
             <h2 id="stationTitle" style="margin:6px 0 4px; color:var(--navy-dark);">Chapitre 1</h2>
             <p id="stationSubtitle" style="margin:0; color:var(--ink-muted); font-size:0.94rem;"></p>
           </div>
-          <div style="font-size:1.04rem; font-weight:800; color:var(--gold);" id="stationProgressBadge">⭐ 0 / 4 modules validés</div>
+          <div style="font-size:1.04rem; font-weight:800; color:var(--gold);" id="stationProgressBadge">⭐ 0 / 8 étapes validées</div>
         </div>
       </div>
 
@@ -3522,7 +3522,7 @@
           return `<div class="station-mini-card ${open ? '' : 'locked'}" data-station-id="${st.id}" style="border-top:4px solid ${th.color};">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span style="font-size:0.74rem; font-weight:800; color:${th.color};">CHAPITRE ${st.id} · ${th.short.toUpperCase()}</span>
-              <span style="font-size:0.8rem; font-weight:700;">${open ? `⭐ ${done}/4` : '🔒 Fermé'}</span>
+              <span style="font-size:0.8rem; font-weight:700;">${open ? `⭐ ${done}/8` : '🔒 Fermé'}</span>
             </div>
             <div style="font-weight:800; font-size:0.95rem; color:var(--navy-dark);">${st.title}</div>
             <div style="font-size:0.8rem; color:var(--ink-muted);">${st.desc}</div>
@@ -3781,7 +3781,7 @@
           <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
             <div style="flex:1; min-width:130px; background:#F0F9FF; padding:12px; border-radius:12px; border:1px solid #BAE6FD;">
               <div style="font-size:0.76rem; color:#0369A1; font-weight:800;">MODULES VALIDÉS</div>
-              <div style="font-size:1.35rem; font-weight:800;">⭐ ${st.totalModules} / 52</div>
+              <div style="font-size:1.35rem; font-weight:800;">⭐ ${st.totalModules} / 104</div>
             </div>
             <div style="flex:1; min-width:130px; background:#FEF3C7; padding:12px; border-radius:12px; border:1px solid #FDE68A;">
               <div style="font-size:0.76rem; color:#92400E; font-weight:800;">AUTONOMIE</div>
@@ -3887,7 +3887,7 @@
                     return `<tr>
                       <td><strong>${stu.prenom}</strong> <span style="font-size:0.74rem;color:var(--ink-muted);">(${st.rank})</span></td>
                       <td><input type="text" maxlength="4" value="${stu.pin}" data-edit-pin="${stu.id}" style="width:62px; padding:3px 6px; border-radius:6px; border:1px solid #475569; font-family:monospace; font-weight:700; text-align:center;" title="Modifier le code à 4 chiffres" /></td>
-                      <td>⭐ ${st.totalModules}/52</td>
+                      <td>⭐ ${st.totalModules}/104</td>
                       <td>★ ${st.totalAutonomy}</td>
                       <td>⚡ ${stu.sprintBest || 0}/10</td>
                       <td>${errs > 0 ? `<span style="color:#F59E0B;font-weight:700;">${errs}</span>` : '0'}</td>
@@ -4260,7 +4260,7 @@
           }
           if (e.target.id === 'btnExportCsv') {
             const students = Object.values(this.state.users).filter(x => !x.isProf);
-            const rows = [['Eleve', 'Code', 'Rang', 'XP', 'Modules_Valides_sur_52', 'Autonomie', 'Credits', 'Sprint_sur_10', 'Erreurs_En_Attente', 'Confort_DYS']];
+            const rows = [['Eleve', 'Code', 'Rang', 'XP', 'Modules_Valides_sur_104', 'Autonomie', 'Credits', 'Sprint_sur_10', 'Erreurs_En_Attente', 'Confort_DYS']];
             students.forEach(stu => {
               const st = this.computeStats(stu);
               const errs = Object.values(stu.failedSkills || {}).filter(v => v > 0).length;
