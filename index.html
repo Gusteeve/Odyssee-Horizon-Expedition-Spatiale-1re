@@ -1474,6 +1474,48 @@
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
 
+  
+    /* === V11 : CONTRASTES MODE CLAIR & JUSTIFICATION COURTE === */
+    body:not(.space-theme) .v8-section-title { color: #0369A1 !important; }
+    body:not(.space-theme) .v8-section-title span[style*="color:#94A3B8"] { color: #475569 !important; }
+    body:not(.space-theme) .flipped-hub-card,
+    body:not(.space-theme) .flipped-hub-card div,
+    body:not(.space-theme) .flipped-hub-card p { color: #0F172A !important; }
+    body:not(.space-theme) .flipped-hub-card a { color: #0284C7 !important; }
+    body:not(.space-theme) .final-task-card {
+      background: linear-gradient(145deg, #FFFBEB, #FFFFFF) !important;
+      border-color: #F59E0B !important;
+      color: #0F172A !important;
+    }
+    body:not(.space-theme) .final-task-card div,
+    body:not(.space-theme) .final-task-card p { color: #1E293B !important; }
+    body:not(.space-theme) .final-task-card span { color: #92400E !important; }
+    body:not(.space-theme) .notion-subtitle,
+    body:not(.space-theme) .notion-prob,
+    body:not(.space-theme) .act-pill-status { color: #334155 !important; }
+    body:not(.space-theme) .act-pill-box {
+      background: #F8FAFC !important;
+      border-color: #CBD5E1 !important;
+    }
+    body:not(.space-theme) .act-pill-box .btn-outline {
+      color: #0369A1 !important;
+      border-color: #0284C7 !important;
+    }
+    .justify-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .justify-input {
+      width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px;
+      border: 1.5px solid rgba(56,189,248,0.45); background: rgba(15,23,42,0.72);
+      color: #F8FAFC; font-family: inherit; font-size: 0.94rem; line-height: 1.45; resize: vertical;
+    }
+    .justify-input:focus { outline: none; border-color: #38BDF8; box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+    body:not(.space-theme) .justify-input { background: #FFFFFF; color: #0F172A; border-color: #94A3B8; }
+    .justify-meta { font-size: 0.8rem; color: var(--ink-muted); }
+    .kw-chip { display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.76rem; font-weight:700; margin:2px 4px 2px 0; }
+    .kw-chip.hit { background: rgba(16,185,129,0.2); color: #34D399; border:1px solid rgba(16,185,129,0.45); }
+    .kw-chip.miss { background: rgba(245,158,11,0.18); color: #FBBF24; border:1px solid rgba(245,158,11,0.45); }
+    body:not(.space-theme) .kw-chip.hit { color: #047857; }
+    body:not(.space-theme) .kw-chip.miss { color: #B45309; }
+
   </style>
 
 </head>
@@ -1894,24 +1936,24 @@
 
   
   <!-- Dossier core/ : Moteur des questionnaires, visuels réalistes & suivi Google Sheets -->
-  <script src="core/helpers.js"></script>
-  <script src="core/visuals.js"></script>
-  <script src="core/sheets-sync.js"></script>
-  <script src="core/quiz-engine.js"></script>
+  <script src="core/helpers.js?v=11"></script>
+  <script src="core/visuals.js?v=11"></script>
+  <script src="core/sheets-sync.js?v=11"></script>
+  <script src="core/quiz-engine.js?v=11"></script>
   <!-- Chapitres modulaires (1 fichier par chapitre, modifiable indépendamment) -->
-  <script src="js/chapters/ch01.js"></script>
-  <script src="js/chapters/ch02.js"></script>
-  <script src="js/chapters/ch03.js"></script>
-  <script src="js/chapters/ch04.js"></script>
-  <script src="js/chapters/ch05.js"></script>
-  <script src="js/chapters/ch06.js"></script>
-  <script src="js/chapters/ch07.js"></script>
-  <script src="js/chapters/ch08.js"></script>
-  <script src="js/chapters/ch09.js"></script>
-  <script src="js/chapters/ch10.js"></script>
-  <script src="js/chapters/ch11.js"></script>
-  <script src="js/chapters/ch12.js"></script>
-  <script src="js/chapters/ch13.js"></script>
+  <script src="js/chapters/ch01.js?v=11"></script>
+  <script src="js/chapters/ch02.js?v=11"></script>
+  <script src="js/chapters/ch03.js?v=11"></script>
+  <script src="js/chapters/ch04.js?v=11"></script>
+  <script src="js/chapters/ch05.js?v=11"></script>
+  <script src="js/chapters/ch06.js?v=11"></script>
+  <script src="js/chapters/ch07.js?v=11"></script>
+  <script src="js/chapters/ch08.js?v=11"></script>
+  <script src="js/chapters/ch09.js?v=11"></script>
+  <script src="js/chapters/ch10.js?v=11"></script>
+  <script src="js/chapters/ch11.js?v=11"></script>
+  <script src="js/chapters/ch12.js?v=11"></script>
+  <script src="js/chapters/ch13.js?v=11"></script>
   <script>
   (function() {
     'use strict';
